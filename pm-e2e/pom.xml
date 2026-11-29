@@ -27,6 +27,10 @@
         <pm.experiment.answer-audit />
         <pm.experiment.relocate />
         <pm.experiment.smoke />
+        <!-- The runtime libraries of pm-operator, at the versions its POM in pm-mcp-clients names; the JVM layout
+             stages them beside the client JARs -->
+        <version.jline>4.5.0</version.jline>
+        <version.qrcodegen>1.8.0</version.qrcodegen>
     </properties>
     <dependencies>
         <!-- Build order only: pm-e2e stages pm-mcpd of this build and never uses the classes of pm-mcp-server
@@ -209,6 +213,30 @@
                                             <groupId>de.planmarshall</groupId>
                                             <artifactId>pm-api</artifactId>
                                             <version>${version.pm-mcp-clients}</version>
+                                        </artifactItem>
+                                        <artifactItem>
+                                            <groupId>org.jline</groupId>
+                                            <artifactId>jline-terminal</artifactId>
+                                            <version>${version.jline}</version>
+                                        </artifactItem>
+                                        <artifactItem>
+                                            <groupId>org.jline</groupId>
+                                            <artifactId>jline-terminal-ffm</artifactId>
+                                            <version>${version.jline}</version>
+                                        </artifactItem>
+                                        <artifactItem>
+                                            <groupId>org.jline</groupId>
+                                            <artifactId>jline-reader</artifactId>
+                                            <version>${version.jline}</version>
+                                        </artifactItem>
+                                        <artifactItem>
+                                            <groupId>io.nayuki</groupId>
+                                            <artifactId>qrcodegen</artifactId>
+                                            <version>${version.qrcodegen}</version>
+                                        </artifactItem>
+                                        <artifactItem>
+                                            <groupId>de.cuioss</groupId>
+                                            <artifactId>cui-java-tools</artifactId>
                                         </artifactItem>
                                         <artifactItem>
                                             <groupId>info.picocli</groupId>

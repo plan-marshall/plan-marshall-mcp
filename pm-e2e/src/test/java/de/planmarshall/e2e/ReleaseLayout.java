@@ -136,7 +136,8 @@ final class ReleaseLayout implements AutoCloseable {
             var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
             script(bin.resolve("pm-mcpd"), quote(java) + " -jar " + quote(RUNNER_JAR.toString()));
             var clientPath = String.join(":", List.of(lib("pm-relay"), lib("pm-operator"), lib("pm-api"),
-                    lib("picocli"), lib("jackson-core")));
+                    lib("picocli"), lib("jackson-core"), lib("jline-terminal"), lib("jline-terminal-ffm"),
+                    lib("jline-reader"), lib("qrcodegen"), lib("cui-java-tools")));
             var client = quote(java) + " --enable-native-access=ALL-UNNAMED -cp " + quote(clientPath) + " ";
             script(bin.resolve("pm-mcp"), client + "de.planmarshall.relay.PmMcp");
             script(bin.resolve("pm-operator"), client + "de.planmarshall.operator.PmOperator");
