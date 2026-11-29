@@ -27,10 +27,6 @@
         <pm.experiment.answer-audit />
         <pm.experiment.relocate />
         <pm.experiment.smoke />
-        <!-- The runtime libraries of pm-operator, at the versions its POM in pm-mcp-clients names; the JVM layout
-             stages them beside the client JARs -->
-        <version.jline>4.5.0</version.jline>
-        <version.qrcodegen>1.8.0</version.qrcodegen>
     </properties>
     <dependencies>
         <!-- Build order only: pm-e2e stages pm-mcpd of this build and never uses the classes of pm-mcp-server
@@ -42,6 +38,23 @@
             <version>${project.version}</version>
             <type>pom</type>
             <scope>test</scope>
+        </dependency>
+        <!-- The client binaries of the JVM layout, at runtime scope only: no test compiles against them, and
+             their runtime class path, transitive dependencies included, is what the layout stages -->
+        <dependency>
+            <groupId>de.planmarshall</groupId>
+            <artifactId>pm-relay</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.planmarshall</groupId>
+            <artifactId>pm-operator</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.planmarshall</groupId>
+            <artifactId>pm-exec</artifactId>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -175,8 +188,8 @@
                             <skipTests>true</skipTests>
                         </configuration>
                     </plugin>
-                    <!-- JVM layout: the client JARs and their runtime class path, which the staged launcher
-                         scripts of pm-mcp, pm-operator and pm-exec run (pm-mcpd runs the Quarkus runner JAR of
+                    <!-- JVM layout: the client JARs and their runtime class path, resolved from the client POMs,
+                         which the staged launcher scripts of pm-mcp, pm-operator and pm-exec run (pm-mcpd runs the Quarkus runner JAR of
                          pm-mcp-server); the native layout stages the native binaries instead -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
@@ -186,68 +199,14 @@
                                 <id>stage-jvm-layout</id>
                                 <phase>pre-integration-test</phase>
                                 <goals>
-                                    <goal>copy</goal>
+                                    <goal>copy-dependencies</goal>
                                 </goals>
                                 <configuration>
                                     <outputDirectory>${project.build.directory}/e2e-jvm-lib</outputDirectory>
+                                    <includeScope>runtime</includeScope>
                                     <stripVersion>true</stripVersion>
                                     <overWriteReleases>true</overWriteReleases>
                                     <overWriteSnapshots>true</overWriteSnapshots>
-                                    <artifactItems>
-                                        <artifactItem>
-                                            <groupId>de.planmarshall</groupId>
-                                            <artifactId>pm-relay</artifactId>
-                                            <version>${version.pm-mcp-clients}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>de.planmarshall</groupId>
-                                            <artifactId>pm-operator</artifactId>
-                                            <version>${version.pm-mcp-clients}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>de.planmarshall</groupId>
-                                            <artifactId>pm-exec</artifactId>
-                                            <version>${version.pm-mcp-clients}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>de.planmarshall</groupId>
-                                            <artifactId>pm-api</artifactId>
-                                            <version>${version.pm-mcp-clients}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>org.jline</groupId>
-                                            <artifactId>jline-terminal</artifactId>
-                                            <version>${version.jline}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>org.jline</groupId>
-                                            <artifactId>jline-terminal-ffm</artifactId>
-                                            <version>${version.jline}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>org.jline</groupId>
-                                            <artifactId>jline-reader</artifactId>
-                                            <version>${version.jline}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>io.nayuki</groupId>
-                                            <artifactId>qrcodegen</artifactId>
-                                            <version>${version.qrcodegen}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>de.cuioss</groupId>
-                                            <artifactId>cui-java-tools</artifactId>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>info.picocli</groupId>
-                                            <artifactId>picocli</artifactId>
-                                            <version>${version.picocli}</version>
-                                        </artifactItem>
-                                        <artifactItem>
-                                            <groupId>com.fasterxml.jackson.core</groupId>
-                                            <artifactId>jackson-core</artifactId>
-                                        </artifactItem>
-                                    </artifactItems>
                                 </configuration>
                             </execution>
                         </executions>
