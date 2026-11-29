@@ -68,7 +68,8 @@ Never hard-code build tool invocations; use the resolved canonical commands belo
   repository** (`../pm-mcp-clients`, or `-Dpm.clients.checkout=<path>`), built there with `./mvnw verify -Pnative`.
   Without them the native layout is skipped and the build output says so (`pm-e2e: native layout skipped: …`); a
   native run that prints that line has not tested the release layout. The JVM layout needs no checkout: it takes
-  the client JARs from the registry.
+  the client JARs from the registry with the runtime class path their POMs declare (runtime-scope dependencies of
+  `pm-e2e`, never compiled against), and the check `integration-tests` runs it on every pull request.
 - Conformance harness: `./mvnw verify -Pconformance`. `pm-conformance` is a module of the build with the profile
   `conformance` only: `verify`, `-Pintegration-tests`, `-Pcoverage` and the checks of a pull request never build or run
   it. Never

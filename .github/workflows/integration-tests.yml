@@ -22,10 +22,13 @@ jobs:
     uses: cuioss/cuioss-organization/.github/workflows/reusable-maven-integration-tests.yml@a7e76c841bc9bf8bb91be66c979762724956016c # v0.46.0
     with:
       report-name: integration-tests
+      # The whole reactor: the daemon's integration tests and the end-to-end tests of pm-e2e against the
+      # client modules of pm-mcp-clients (JVM layout; the native layout skips without native client binaries)
       maven-args-input: |
-        verify -Pintegration-tests -pl pm-mcp-server -am
+        verify -Pintegration-tests
       reports-folder: |
         pm-mcp-server/target/failsafe-reports
+        pm-e2e/target/failsafe-reports
       # The report upload publishes to cuioss.github.io with the cuioss release App, which this
       # organisation neither has nor uses; the reports stay available as the run's artifact.
       deploy-reports: false
