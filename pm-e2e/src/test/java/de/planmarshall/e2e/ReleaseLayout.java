@@ -45,7 +45,8 @@ import org.junit.jupiter.api.Assumptions;
  * release ships it. Used when {@code pm-mcpd} is the current build output (its runner newer than the runner JAR)
  * and the client binaries are built; otherwise the test is skipped.</li>
  * <li>{@link Mode#JVM}: launcher scripts; {@code pm-mcpd} runs {@code java -jar quarkus-run.jar}, the clients run
- * their JARs (staged by the {@code maven-dependency-plugin} into {@code target/e2e-jvm-lib}). Used when the runner
+ * their JARs with their runtime class path (staged by the {@code maven-dependency-plugin} from the client POMs into
+ * {@code target/e2e-jvm-lib}). Used when the runner
  * JAR is the current build output.</li>
  * </ul>
  */
@@ -135,10 +136,7 @@ final class ReleaseLayout implements AutoCloseable {
             abortUnless(home, Files.isDirectory(JVM_LIB), "JVM layout skipped: " + JVM_LIB + " not staged");
             var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
             script(bin.resolve("pm-mcpd"), quote(java) + " -jar " + quote(RUNNER_JAR.toString()));
-            var clientPath = String.join(":", List.of(lib("pm-relay"), lib("pm-operator"), lib("pm-api"),
-                    lib("picocli"), lib("jackson-core"), lib("jline-terminal"), lib("jline-terminal-ffm"),
-                    lib("jline-reader"), lib("qrcodegen"), lib("cui-java-tools")));
-            var client = quote(java) + " --enable-native-access=ALL-UNNAMED -cp " + quote(clientPath) + " ";
+            var client = quote(java) + " --enable-native-access=ALL-UNNAMED -cp " + quote(clientPath()) + " ";
             script(bin.resolve("pm-mcp"), client + "de.planmarshall.relay.PmMcp");
             script(bin.resolve("pm-operator"), client + "de.planmarshall.operator.PmOperator");
             script(bin.resolve("pm-exec"), quote(java) + " --enable-native-access=ALL-UNNAMED -cp "
@@ -163,6 +161,17 @@ final class ReleaseLayout implements AutoCloseable {
 
     private static String lib(String name) {
         return JVM_LIB.resolve(name + ".jar").toString();
+    }
+
+    /**
+     * The class path of {@code pm-mcp} and {@code pm-operator}: every JAR the build staged, which is the runtime class
+     * path of the client modules as their POMs declare it, so a library a client gains needs no change here.
+     */
+    private static String clientPath() throws IOException {
+        try (var jars = Files.list(JVM_LIB)) {
+            return String.join(":", jars.filter(jar -> jar.getFileName().toString().endsWith(".jar"))
+                    .map(Path::toString).sorted().toList());
+        }
     }
 
     private static String quote(String value) {
