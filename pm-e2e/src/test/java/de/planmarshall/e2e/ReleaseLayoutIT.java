@@ -29,13 +29,16 @@ import org.junit.jupiter.params.provider.EnumSource;
 /**
  * The release layout end to end: {@code pm-operator runtime start} brings {@code pm-mcpd} up on demand,
  * {@code pm-operator status --json} reports it, a host round trip through {@code pm-mcp serve --client neutral}
- * over real {@code stdio} (initialize, tools/list, tools/call {@code hello}) answers correctly, and
- * {@code pm-operator runtime stop} stops it. Writes {@code target/verification-results/e2e-release-layout-<mode>.json}.
+ * over real {@code stdio} (initialize, tools/list, tools/call {@code hello}) answers correctly,
+ * {@code pm-operator runtime stop} is refused without an interactive terminal (an operator act), and the daemon
+ * stops on its termination signal. Writes {@code target/verification-results/e2e-release-layout-<mode>.json}.
  */
 @DisplayName("Release layout: operator, relay and daemon")
 class ReleaseLayoutIT {
 
     private static final Duration WAIT = Duration.ofSeconds(30);
+    /** The exit code of an operator act refused by the operator checks of pm-operator. */
+    private static final int OPERATOR_CHECKS_REFUSED = 4;
     private static final Set<String> CORE_TOOLS = Set.of("pm_state", "pm_do", "pm_wait", "pm_plans", "pm_epics",
             "pm_build", "pm_lsp", "pm_skills", "pm_skill", "pm_skill_file");
 
@@ -101,12 +104,16 @@ class ReleaseLayoutIT {
                 values.put("tools_listed", tools.size());
             }
 
+            // runtime stop is an operator act: without an interactive terminal it is refused, and the daemon
+            // is stopped by its termination signal instead
             var stop = layout.operator("runtime", "stop");
-            assertEquals(0, stop.exit(), stop.stderr());
-            assertEquals("runtime   stopping", stop.stdout().strip());
+            assertEquals(OPERATOR_CHECKS_REFUSED, stop.exit(), stop.stdout() + stop.stderr());
+            assertTrue(stop.stderr().contains("not attached to an interactive terminal"), stop.stderr());
+            values.put("stop_refused_without_terminal", true);
             var stopStart = System.nanoTime();
+            assertTrue(ProcessHandle.of(pid).map(ProcessHandle::destroy).orElse(false), "daemon " + pid + " gone");
             assertTrue(ReleaseLayout.awaitGone(pid, WAIT), "daemon " + pid + " still running");
-            values.put("stop_to_exit_ms", (System.nanoTime() - stopStart) / 1_000_000 + stop.millis());
+            values.put("stop_to_exit_ms", (System.nanoTime() - stopStart) / 1_000_000);
             var after = layout.operator("status", "--json");
             assertFalse(ReleaseLayout.json(after).path("running").asBoolean(true), after.stdout());
             values.put("socket_removed", !Files.exists(layout.socket()));
