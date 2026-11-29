@@ -18,9 +18,11 @@ import jakarta.enterprise.event.Observes;
  * Keeps the runtime sessionless for the {@code initialize} of a session-opening host
  * (plan-marshall-documentation: doc/specification/runtime-model/03-relay.adoc, Host Protocol Forms).
  * <p>
- * quarkus-mcp-server 2.0.2 answers {@code initialize} (protocol {@code 2025-11-25}) by registering a connection
- * and issuing {@code Mcp-Session-Id}; only {@code server/discover} and requests with {@code _meta} protocol
- * version {@code 2026-07-28} are served on transient connections. For a request in the relay's form, which
+ * quarkus-mcp-server answers {@code initialize} (protocol {@code 2025-11-25}) by registering a connection and
+ * issuing {@code Mcp-Session-Id}; only {@code server/discover} and requests with {@code _meta} protocol version
+ * {@code 2026-07-28} are served on transient connections. Its setting {@code supported-protocol-versions} offers no
+ * way out: a list of stateless versions only refuses {@code initialize} altogether, which would shut out a
+ * session-opening host. For a request in the relay's form, which
  * carries the {@code Mcp-Method} header on every message, this filter removes the session id from the response
  * and drops the registered connection. Every later request of that host arrives without a session id and is
  * served on a per-request connection ({@code quarkus.mcp.server.http.streamable.auto-init=true}).
