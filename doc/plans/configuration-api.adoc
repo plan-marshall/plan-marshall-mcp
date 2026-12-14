@@ -1,0 +1,25 @@
+= Configuration on the API
+:nofooter:
+
+link:README.adoc[Work packages of `plan-marshall-mcp`] » `configuration-api`
+
+[horizontal]
+Where:: pm-mcp-server package `mcp.server.api`
+Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
+
+== Tasks
+
+* `GET /api/v1/config` (`?project=`, `?plan=`) on the engine's effective configuration, every value with its origin and what it overrides; `PUT` and `DELETE /api/v1/config/{level}/{key}`, each change carrying the revision it was made against (link:../../../plan-marshall-documentation/doc/specification/runtime-model/01-processes-and-transport.adoc#local-api[Runtime Model § Local API]; link:../../../pm-mcp-core/doc/specification/store-schemas/08-project-configuration-local.adoc#project-levels[Store Schemas § Project Values over Machine Values]; link:https://github.com/plan-marshall/pm-mcp-clients/blob/main/doc/specification/cli-and-security/01-cli-and-installer.adoc#concurrent-changes[CLI & Security § Concurrent Changes of a Setting]).
+* `POST /api/v1/config/check` on the engine's check of a checkout, answering every finding with its consequence class (link:../../../plan-marshall-documentation/doc/specification/runtime-model/01-processes-and-transport.adoc#local-api[Runtime Model § Local API]; link:../../../pm-mcp-core/doc/specification/domain-extensions/06-configuration.adoc#config-check[Domain Extensions § Checking a Checkout Before It Lands]; the consequence classes: link:../../../pm-mcp-core/doc/specification/domain-extensions/06-configuration.adoc#config-file-kinds[§ Configuration File Kinds]).
+
+== Trace
+
+The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
+
+* Requirements: link:../../../plan-marshall-documentation/doc/requirements/15-extensions-and-recipes.adoc#PM-EXT-6[PM-EXT-6], link:../../../plan-marshall-documentation/doc/requirements/15-extensions-and-recipes.adoc#PM-EXT-7[PM-EXT-7]
+* Specification: the sections named with the tasks; the verbs that call the routes: link:https://github.com/plan-marshall/pm-mcp-clients/blob/main/doc/specification/cli-and-security/01-cli-and-installer.adoc#config-check-verb[CLI & Security § Checking a Checkout]
+* Watch: link:../../../pm-mcp-core/doc/implementation-watch/domain-extensions.adoc[Domain Extensions]; link:../../../plan-marshall-documentation/doc/implementation-watch/runtime-model.adoc[Runtime Model]
+
+== Done When
+
+A `@QuarkusTest` per route. A change against an older revision is answered with `conflict` (`409`). The check of a checkout with an invalid team file answers that file's finding with its class, a root without `.marshall/` answers no finding, and neither request writes a file in the checkout or in a store.
