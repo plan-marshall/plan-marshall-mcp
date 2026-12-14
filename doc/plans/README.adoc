@@ -165,6 +165,12 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |nothing
 |Milestone 4
 
+|link:configuration-api.adoc[`configuration-api`]
+|The effective configuration on the API, its changes per key and level, and the check of a checkout's team configuration
+|`blocked`
+|`local-adapter-on-api-contract`; `pm-mcp-core`: the configuration model (the team-file readers and the effective configuration, no package yet)
+|Milestone 6
+
 |link:harness-names.adoc[`harness-names`]
 |The class documentation and test names say harness where they mean the harness; the harness session through the relay removed (session headers, round trips through `serve --client`)
 |`open`
