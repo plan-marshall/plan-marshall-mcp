@@ -48,6 +48,7 @@ Sections already cut by implementing repository (they stay where the table says;
 | `cli-and-security/02-operator-channel#operator-channel-isolation` | `pm-operator`, `pm-web-app` and `pm-mcp-server` (the operator endpoints) | `pm-mcp-clients`, shared |
 | `hypermedia-format/01` Operator Representation, Operator Links, Texts of the Runtime | `pm-api` (the records) and the runtime that builds the representation and validates every act | `pm-mcp-core`, shared |
 | `harness-profiles/01`: the values of the shipped profiles, stated in the blocks of the fields the profile validator checks | `pm-api` (the profile documents) and `pm-core` (the validator) | `pm-mcp-core`, shared |
+| `mcp-tools/02#kits`, the engine's part of the kit (items and registry, intake, labels and the match rule, levels and selection, delivery to the worker), `PM-WATCH-TOOL-26` | `pm-core`, `pm-workflow`, `pm-runtime` | `pm-mcp-core` (`doc/specification/kits.adoc`) |
 
 Sections of `plan-marshall-documentation` the move cuts, with the repository each goes to:
 
@@ -64,7 +65,7 @@ Sections of `plan-marshall-documentation` the move cuts, with the repository eac
 | `mcp-tools/01`: `pm_state`, `pm_do`, `pm_wait`, worker connections (`#job-bound-connections`) | `pm-mcp-server` (tool schemas, binding) and `pm-workflow` (semantics) | here, shared unless the run finds a heading between the two |
 | `mcp-tools/02`: `pm_build` with its output contract | `pm-mcp-server` (tool) and `pm-runtime` (the build job) | here, shared |
 | `mcp-tools/02`: `pm_lsp`; Warm LSP Pool Lifecycle | `pm-mcp-server` (tool); `pm-runtime` (the pool) | `pm_lsp` here; the pool lifecycle heading to `pm-mcp-core` |
-| `mcp-tools/02`: selective upstream MCP proxy, skill architecture, skill tools, skills extension, skill rule checker, skill extensions, no script execution | `pm-mcp-server` (verify the skill rule checker against the code) | here |
+| `mcp-tools/02`: selective upstream MCP proxy, skill architecture, skill tools, skills extension, skill rule checker, skill extensions, the server side of the kit (`#kits`, `#kit-server`, `#kit-operator-surface`), no script execution | `pm-mcp-server` (verify the skill rule checker against the code) | here |
 | `mcp-tools/03-resource-uris` | `pm-mcp-server` | here |
 | `mcp-tools/04`: classification matrix, rejected transition, rejection reasons, error envelope | `pm-mcp-server` | here |
 | `mcp-tools/04#relay-transport-codes` (`runtime_unavailable`, answered by the relay) | `pm-relay` | `pm-mcp-clients` |
