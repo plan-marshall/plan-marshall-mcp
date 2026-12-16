@@ -94,6 +94,14 @@
             <scope>test</scope>
             <version>${version.pm-mcp-core}</version>
         </dependency>
+        <!-- The import of the corpus's public sources, for the corpus test of the profile corpus alone (PM-WORK-6).
+             Test scope only: no release holds the import of a public dataset. -->
+        <dependency>
+            <groupId>de.planmarshall</groupId>
+            <artifactId>pm-corpus-sources</artifactId>
+            <scope>test</scope>
+            <version>${version.pm-mcp-core}</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

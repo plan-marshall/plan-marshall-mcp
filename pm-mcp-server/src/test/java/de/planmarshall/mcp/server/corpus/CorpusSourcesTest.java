@@ -28,20 +28,20 @@ import java.util.stream.Stream;
 
 
 import de.cuioss.tools.logging.CuiLogger;
-import de.planmarshall.core.role.corpus.CorpusImport;
-import de.planmarshall.core.role.corpus.CorpusValidator;
 import de.planmarshall.core.role.corpus.CorpusViolation;
-import de.planmarshall.core.role.corpus.ImportResult;
 import de.planmarshall.core.role.corpus.ImportedItem;
 import de.planmarshall.core.role.corpus.ImportedItemCodec;
-import de.planmarshall.core.role.corpus.SourceManifest;
-import de.planmarshall.core.role.corpus.SourceManifest.FetchKind;
-import de.planmarshall.core.role.corpus.SourceManifestCodec;
-import de.planmarshall.core.role.corpus.SourceOverlay;
-import de.planmarshall.core.role.corpus.SourceOverlayCodec;
-import de.planmarshall.core.role.corpus.SourceRepository;
-import de.planmarshall.runtime.corpus.HuggingFaceSourceRepository;
-import de.planmarshall.runtime.corpus.LfsBatchClient;
+import de.planmarshall.corpus.sources.CorpusImport;
+import de.planmarshall.corpus.sources.HuggingFaceSourceRepository;
+import de.planmarshall.corpus.sources.ImportResult;
+import de.planmarshall.corpus.sources.LfsBatchClient;
+import de.planmarshall.corpus.sources.SourceManifest.FetchKind;
+import de.planmarshall.corpus.sources.SourceManifest;
+import de.planmarshall.corpus.sources.SourceManifestCodec;
+import de.planmarshall.corpus.sources.SourceOverlay;
+import de.planmarshall.corpus.sources.SourceOverlayCodec;
+import de.planmarshall.corpus.sources.SourceRepository;
+import de.planmarshall.corpus.sources.SourceValidator;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -56,7 +56,7 @@ import org.junit.jupiter.api.TestInstance;
  * Hazard: the corpus holds only manifests and overlays of the public datasets; whether they yield the items they
  * declare is known only after a real fetch. A source that cannot be fetched, fails its hash, or whose overlay does not
  * generate its rows leaves its topics short without any other check noticing. The test composes the import of
- * {@code core.role.corpus} with the fetch of {@code pm-runtime}, the repository picked by the manifests' {@code fetch}
+ * {@code pm-corpus-sources} with its fetch, the repository picked by the manifests' {@code fetch}
  * member, and fails on a {@code FAILED} or {@code PARTIAL} import, on any violation of the validator, on a topic whose
  * generated items differ in number from its overlay rows, on a closed item with two equal choices, and on an overlay
  * row whose question and facts name no field of its row. It does no fetch, hashing or row parsing of its own.
@@ -94,7 +94,7 @@ class CorpusSourcesTest {
         var corpusImport = new CorpusImport(repository(manifests(directories)), new LfsBatchClient());
 
         result = corpusImport.run(corpusRoot, cacheRoot);
-        violations = new CorpusValidator(corpusRoot).validate(cacheRoot);
+        violations = new SourceValidator(corpusRoot).validate(cacheRoot);
         LOGGER.debug("Imported %s items per source, verdict %s, %s violations", counts(result), result.verdict(),
                 violations.size());
     }
