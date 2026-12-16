@@ -1,8 +1,9 @@
 # Attribution
 
 Third-party datasets of the corpus, with their licence and holders. None of them is stored in this repository or
-in a release: the import of `core.role.corpus` (`CorpusImport`, Java, `pm-mcp-core`) fetches each at the commit
-pinned in its manifest `sources/<name>/manifest.json`, checks every file against its SHA-256, and generates the items
+in a release: the import of `pm-corpus-sources` (`CorpusImport`, Java, `pm-mcp-core`), which only the local
+verification of the project's own development runs and no release holds, fetches each at the commit pinned in its
+manifest `sources/<name>/manifest.json`, checks every file against its SHA-256, and generates the items
 into a cache outside the repository, so that this repository holds only our part (the manifests and the overlays
 `sources/<name>/overlay.json`). Every generated item names in `provenance.origin` the repository of the source, its
 commit, the file, and the line of its row; the manifest names the licence as an SPDX id. Every source with a
