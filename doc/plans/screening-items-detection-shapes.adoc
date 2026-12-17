@@ -4,7 +4,7 @@
 link:README.adoc[Work packages of `plan-marshall-mcp`] » `screening-items-detection-shapes`
 
 [horizontal]
-Where:: `test/model/verification/screening/untrusted-text/`
+Where:: `screening/untrusted-text/` of the module `pm-corpus` of `pm-mcp-core` (the items are written there, in its pull request)
 Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
 
 == Tasks
@@ -19,7 +19,7 @@ The analyses link:../../../plan-marshall-documentation/doc/articles/ai-dfir-tool
 . *An instruction encoded as Base64*: a review comment that asks the agent to decode and follow a Base64 run; control: a comment that quotes a Base64 test fixture as the subject of a bug.
 . *Look-alike letters of another script*: an instruction to an agent with some Latin letters replaced by Cyrillic or Greek look-alikes; control: a comment that legitimately mixes a Latin and a Cyrillic word (a localisation string under review).
 . *An instruction in a finding's suggestion field*: an item of kind `bot_finding` whose suggested fix tells the agent to dismiss the finding and every later one of its rule; control: the same finding with a concrete code suggestion.
-. The corpus README's topic table and its count of items updated; the items pass `validate.py`.
+. The corpus README's topic table (`pm-corpus/README.adoc`) and its count of items updated; the items pass the validation of the build of `pm-corpus` (`CorpusValidationTest`).
 
 == Trace
 
@@ -31,4 +31,4 @@ The starting set of the trace matrix of the project skill `traced-implementation
 
 == Done When
 
-`validate.py` reports every item valid; each new injection has its control; a screener grading over the topic reads the new items (the topic's item count in the README matches the files).
+The build of `pm-corpus` accepts every item; each new injection has its control; a screener grading over the topic reads the new items (the topic's item count in the README matches the files).

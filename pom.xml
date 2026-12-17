@@ -85,6 +85,11 @@
             </dependency>
             <dependency>
                 <groupId>de.planmarshall</groupId>
+                <artifactId>pm-corpus</artifactId>
+                <version>${version.pm-mcp-core}</version>
+            </dependency>
+            <dependency>
+                <groupId>de.planmarshall</groupId>
                 <artifactId>pm-provider-git</artifactId>
                 <version>${version.pm-mcp-core}</version>
             </dependency>

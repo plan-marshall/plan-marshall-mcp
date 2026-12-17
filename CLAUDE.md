@@ -152,9 +152,9 @@ Never hard-code build tool invocations; use the resolved canonical commands belo
 Every document of the project lives in `plan-marshall/plan-marshall-documentation`
 (https://github.com/plan-marshall/plan-marshall-documentation), not here: requirements, specifications,
 implementation watch, roadmap, and the concept, developer and user documentation. Its `CLAUDE.md` states where a
-document goes and how links are written. This repository keeps `README.md`, this file, and the model verification
-corpus `test/model/verification/` (`validate.py`), against which model roles are verified. The public datasets the
-corpus's generated topics come from (manifests, overlays, attribution) and their import are in `pm-mcp-verification`.
+document goes and how links are written. This repository keeps `README.md` and this file. The model verification corpus, against which model roles are
+verified, is the module `pm-corpus` of `pm-mcp-core`, which `pm-mcp-server` packages; the public datasets its generated
+topics come from (manifests, overlays, attribution) and their import are in `pm-mcp-verification`.
 
 Every concrete implementation follows the project skill `traced-implementation`, which lives in the documentation
 repository with `doc-review` (`.claude/skills/` there; the skills of the same name here only point to them): each
