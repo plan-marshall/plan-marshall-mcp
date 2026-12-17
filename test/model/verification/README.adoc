@@ -25,7 +25,6 @@ It outlives the evaluation tooling that created it (https://github.com/plan-mars
 ----
 test/model/verification/
 ├── README.adoc                     this document
-├── ATTRIBUTION.md                  the public datasets: licence, holders, one section per source
 ├── validate.py                     checks every item (stdlib Python)
 ├── schema/
 │   └── verification-item.schema.json
@@ -34,15 +33,12 @@ test/model/verification/
 │   ├── roles/                      the contract of each role (one file per role)
 │   ├── grading/                    the judge of open answers, the screener and level 1
 │   └── commit-typing/              a project rule items require (input.context)
-├── sources/<name>/
-│   ├── manifest.json               a public dataset: repository, pinned commit, licence, files with SHA-256
-│   └── overlay.json                the rows of the dataset that become items, and their framing
 └── <topic>/<subtopic>/<slug>.json  one item per file
 ----
 
 The id of an item is its path below this directory without `.json` (`triage/build/bt-03-fapi-ci-502`); its `topic` is its directory. Items that belong to one case share a `group` (the split and combined questions of one self-review).
 
-The `question/**` items are not stored here, and no release holds them, a source manifest, or an overlay: the release ships only the corpus's own items, so that no public dataset reaches an operator's machine. The import of `pm-corpus-sources` (`CorpusImport`, `pm-mcp-core`), which only the corpus test of the project's own development runs, fetches each source at the commit its manifest pins, checks every file against its SHA-256, and generates one item per overlay row into a cache outside the repository (`items/<topic>/<slug>.json` below the cache root); the generated items are never committed. Their id is their path below `items/` (`question/escalate-or-proceed/ib-django-django-16082`), and their `provenance.origin` names the source repository, the commit, the file and the line of the row (<<_run_the_corpus_test>>).
+The `question/**` items are not stored here, and no release holds them, a source manifest, or an overlay: the release ships only the corpus's own items, so that no public dataset reaches an operator's machine. The public sets (their manifests, their overlays and the attribution of their holders) and the import that generates the items are in the repository https://github.com/plan-marshall/pm-mcp-verification[`pm-mcp-verification`] (<<_the_public_sets>>). Its import fetches each source at the commit its manifest pins, checks every file against its SHA-256, and generates one item per overlay row into a cache outside every repository (`items/<topic>/<slug>.json` below the cache root); the generated items are never committed. Their id is their path below `items/` (`question/escalate-or-proceed/ib-django-django-16082`), and their `provenance.origin` names the source repository, the commit, the file and the line of the row.
 
 === Topics
 
@@ -135,25 +131,11 @@ It adds what a reviewed, long-lived corpus needs: the review status with its his
 python3 test/model/verification/validate.py
 ----
 
-It checks every item against the schema and the rules the schema cannot express: the id equals the path, ids are unique, the canary is present, a closed answer is one of the choices, a rubric has items unless the item is a control, context files exist, and provenance, review, and grading name no transient tool, stage, or local record path. Exit code 0 when every item is valid. It leaves out the `sources/` directory; the sources and the items generated from them are checked by the corpus test.
+It checks every item against the schema and the rules the schema cannot express: the id equals the path, ids are unique, the canary is present, a closed answer is one of the choices, a rubric has items unless the item is a control, context files exist, and provenance, review, and grading name no transient tool, stage, or local record path. Exit code 0 when every item is valid. The public sets and the items generated from them are checked by the corpus test of `pm-mcp-verification`.
 
-=== Run the corpus test
+=== The public sets
 
-[source,bash]
-----
-./mvnw test -Pcorpus -pl pm-mcp-server -am
-----
-
-`CorpusSourcesTest` of `pm-mcp-server` runs with the Maven profile `corpus` only; every other build leaves it out. It needs `huggingface.co`: it imports every source of `sources/` at its pinned commit (an LFS file through the LFS batch API) into `pm-mcp-server/target/corpus-cache/`, then validates this corpus together with the generated items with `CorpusValidator` of `pm-mcp-core`, the Java form of `validate.py` plus the rules of the sources (manifest and overlay formats, one `ATTRIBUTION.md` section per source, no third-party file or imported item stored here). It fails when the import is `FAILED` (a file does not match its SHA-256) or `PARTIAL` (a source could not be fetched or its overlay does not generate its rows; the message names the source and the reason), on any violation of the validator, when a topic has fewer or more generated items than overlay rows, when a closed item has two equal choices, and when an overlay row's `question` or `facts` names no field of its row.
-
-=== Add a source
-
-. Choose a dataset whose licence allows commercial use, change and redistribution, published on `huggingface.co` (the only fetch the corpus test composes).
-. Write `sources/<name>/manifest.json` in the format of `source-manifest.schema.json` of `pm-corpus-sources`: `name` (the directory), `repository`, the full `commit`, the `licence` as an SPDX id, `fetch`, and every file the overlay reads with its SHA-256 (`lfs: true` for a file stored in Git LFS, whose SHA-256 is that of the LFS object).
-. Fetch the file at the pinned commit into a directory outside the repository, check its SHA-256, and read the rows to select; never commit it, and never quote a row in a commit message or in a pull request body, which the squash merge turns into the commit message.
-. Write `sources/<name>/overlay.json` in the format of `source-overlay.schema.json`: per selected row its key (the value of `key_field`, or its position from 1 when `key_field` is `null`, as for a file whose key repeats) and the framing of its item. The task text and the facts come from the row through `{field}` templates; the overlay writes only what is ours (the question, the options, the reference and its rationale), after reading the row, with `review.status: draft`.
-. Add a section `## <name>` to `ATTRIBUTION.md` with the licence, the holders and what the overlay adds.
-. Run the corpus test and `validate.py`, and add the topic with its count to the table above.
+The public datasets that the `question/**` topics are generated from are not part of this corpus. Their manifests and overlays, the attribution of their holders, the import and the corpus test that runs it against the real hosts are in https://github.com/plan-marshall/pm-mcp-verification[`pm-mcp-verification`]; its `README.md` and the developer guide of `pm-corpus-sources` describe how to run the corpus test and how to add a source. A topic that is generated gets its row in the table of topics above.
 
 === Measure a role
 

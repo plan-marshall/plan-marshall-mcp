@@ -9,8 +9,8 @@ Status, milestone and dependencies:: in the link:README.adoc#packages[index], th
 
 == Tasks
 
-* The model verification corpus is validated by the build and shipped with the release as the input of `pm-operator roles qualify`. The validation is the Java validator of the done package `pm-mcp-core` / `corpus-sources`, run by a JUnit test of pm-mcp-server in the regular build over the corpus's own items, the manifests, and the overlays; `test/model/verification/validate.py` is retired with it, and the corpus README says so.
-* The release ships the corpus's own items only, never a source manifest, an overlay, or a third-party dataset, and the import of the public sources runs only in the local verification of the project's own development, never in the packaged daemon; the corpus README says so: link:../../../pm-mcp-core/doc/specification/model-work/01-roles-and-configuration.adoc#corpus-sources[Model Work § Corpus Sources].
+* The model verification corpus is validated by the build and shipped with the release as the input of `pm-operator roles qualify`. The validation is the Java validator of the done package `pm-mcp-core` / `corpus-sources`, run by a JUnit test of pm-mcp-server in the regular build over the corpus's own items; `test/model/verification/validate.py` is retired with it, and the corpus README says so.
+* The release ships the corpus's own items only, never a source manifest, an overlay, or a third-party dataset, and the public sets and their import are in the repository `pm-mcp-verification`, which no release holds, and run only in the verification of the project's own development, never in the packaged daemon; the corpus README says so: link:../../../pm-mcp-core/doc/specification/model-work/01-roles-and-configuration.adoc#corpus-sources[Model Work § Corpus Sources].
 
 == Trace
 
