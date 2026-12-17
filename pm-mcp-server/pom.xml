@@ -55,6 +55,13 @@
             <groupId>de.planmarshall</groupId>
             <artifactId>pm-runtime</artifactId>
         </dependency>
+        <!-- The model verification corpus's own items, their context files and the item schema, the input of
+             `pm-operator roles qualify`: a resource JAR below `corpus/`. Its content is the corpus revision of this
+             release; it holds no public dataset, source manifest or overlay (PM-WORK-6). -->
+        <dependency>
+            <groupId>de.planmarshall</groupId>
+            <artifactId>pm-corpus</artifactId>
+        </dependency>
         <dependency>
             <groupId>de.planmarshall</groupId>
             <artifactId>pm-provider-git</artifactId>
