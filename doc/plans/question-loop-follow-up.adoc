@@ -61,7 +61,7 @@ Bookkeeping: `target/question-loop/runs.jsonl`, `invocations.jsonl`; `incomplete
 short `/tmp` path; `evidence_missing` and `-Dpm.experiment.result.allow-missing-evidence`;
 `QuestionEvidence.archive` → `target/question-loop/archive/<invocation id>/` with `analysis.txt`.
 
-Running one item at smoke scale (needs harness logins, the corpus cache of `CorpusSourcesTest` (`-Pcorpus`), the JVM
+Running one item at smoke scale (needs harness logins, the corpus cache of `CorpusSourcesTest` of `pm-mcp-verification` (`-Pcorpus`, in the checkout beside this one), the JVM
 layout from `-Pintegration-tests` or a native `pm-exec`, and for R4 large work a checkout of
 `cuioss/plan-marshall-telemetry` branch `verification/question-items`):
 

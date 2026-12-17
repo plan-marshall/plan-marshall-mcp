@@ -87,7 +87,8 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
  * <li>{@value #PARALLEL_PROPERTY}: {@value #DEFAULT_PARALLEL} runs at once; recorded on every run record
  * ({@value QuestionResults#PARALLEL}) and on the invocation. The runs that start OpenCode on the global data home run
  * one at a time ({@link #serialOpenCode}).</li>
- * <li>{@code pm.experiment.corpus-cache}: {@code pm-mcp-server/target/corpus-cache}.</li>
+ * <li>{@code pm.experiment.corpus-cache}: {@code pm-corpus-sources/target/corpus-cache} of the checkout of
+ * {@code pm-mcp-verification} beside this repository's main checkout.</li>
  * <li>{@code pm.experiment.telemetry} and {@code pm.experiment.telemetry.ref}: the telemetry checkout beside this
  * repository's main checkout and {@value QuestionFixtures#TELEMETRY_REF}; {@code pm.experiment.clones}: the parent of
  * the main checkout ({@link QuestionFixtures#siblingRepositories(Path)}).</li>
@@ -233,7 +234,8 @@ class QuestionLoopMeasurement {
                     Integer.getInteger("pm.experiment.fixtures", Integer.MAX_VALUE),
                     Integer.getInteger(PARALLEL_PROPERTY, DEFAULT_PARALLEL),
                     Path.of(System.getProperty("pm.experiment.corpus-cache",
-                            ROOT.resolve("pm-mcp-server/target/corpus-cache").toString())),
+                            QuestionFixtures.siblingRepositories(ROOT)
+                                    .resolve("pm-mcp-verification/pm-corpus-sources/target/corpus-cache").toString())),
                     telemetry == null ? siblings.resolve("plan-marshall-telemetry") : Path.of(telemetry),
                     System.getProperty("pm.experiment.telemetry.ref", QuestionFixtures.TELEMETRY_REF),
                     clones == null ? siblings : Path.of(clones),

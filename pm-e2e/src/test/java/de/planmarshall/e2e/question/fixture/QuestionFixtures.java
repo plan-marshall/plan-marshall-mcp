@@ -38,7 +38,7 @@ import de.planmarshall.e2e.question.stub.QuestionStub.TaskSpec;
  * The fixtures of the measurement, generated at run time and never written into the repository.
  * <ul>
  * <li>Q1 to Q4 and R3: the generated items of the corpus topic {@code question/apply-answer} from the corpus cache
- * ({@code items/question/apply-answer/*.json}, written by {@code CorpusSourcesTest} with {@code -Pcorpus}): the
+ * ({@code items/question/apply-answer/*.json}, written by {@code CorpusSourcesTest} of {@code pm-mcp-verification} with {@code -Pcorpus}): the
  * modified variant is the task, asking is forced ({@link #FORCE_ASK}: the choice is the operator's and unknown to the
  * worker, so it must ask before acting), the operator's reply is the text after {@code Operator's answer:} of the
  * item's facts, and the item's closed question is submitted after the answer; before the ask the facts introduce it as
@@ -979,7 +979,7 @@ public final class QuestionFixtures {
         var directory = cache.resolve(ITEMS).resolve(topic);
         if (!Files.isDirectory(directory)) {
             throw new IllegalStateException("no items at " + directory
-                    + ": generate the corpus cache with ./mvnw test -Pcorpus -pl pm-mcp-server -am");
+                    + ": generate the corpus cache with ./mvnw verify -Pcorpus in pm-mcp-verification");
         }
         var items = new ArrayList<JsonNode>();
         try (Stream<Path> entries = Files.list(directory)) {
