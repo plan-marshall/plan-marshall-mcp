@@ -4,12 +4,12 @@
 link:README.adoc[Work packages of `plan-marshall-mcp`] » `qualification-corpus-in-the-build`
 
 [horizontal]
-Where:: `test/model/verification/`, pm-mcp-server
+Where:: pm-mcp-server (the corpus is the module `pm-corpus` of `pm-mcp-core`)
 Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
 
 == Tasks
 
-* The model verification corpus is validated by the build and shipped with the release as the input of `pm-operator roles qualify`. The validation is the Java validator of the done package `pm-mcp-core` / `corpus-sources`, run by a JUnit test of pm-mcp-server in the regular build over the corpus's own items; `test/model/verification/validate.py` is retired with it, and the corpus README says so.
+* The model verification corpus is the module `pm-corpus` of `pm-mcp-core`, validated by the build of that module with the Java validator of the done package `pm-mcp-core` / `corpus-sources` (`CorpusValidationTest`, with a broken item as its control). `pm-mcp-server` depends on `pm-corpus`, so the release ships the corpus as the input of `pm-operator roles qualify`, below `corpus/` of the class path and of the native image (`quarkus.native.resources.includes`), and `PackagedCorpusTest` validates the packaged corpus; `test/model/verification/` and `validate.py` are deleted. Still to do: the daemon reports the corpus revision, the content of `pm-corpus`, that the qualification records are bound to.
 * The release ships the corpus's own items only, never a source manifest, an overlay, or a third-party dataset, and the public sets and their import are in the repository `pm-mcp-verification`, which no release holds, and run only in the verification of the project's own development, never in the packaged daemon; the corpus README says so: link:../../../pm-mcp-core/doc/specification/model-work/01-roles-and-configuration.adoc#corpus-sources[Model Work § Corpus Sources].
 
 == Trace
