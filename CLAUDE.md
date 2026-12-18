@@ -63,6 +63,10 @@ Never hard-code build tool invocations; use the resolved canonical commands belo
 - Tests (one module): `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "test -pl <module-path> -am"`
 - Integration tests: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pintegration-tests"`
 - Native binaries and their integration tests: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pnative,integration-tests"` with `GRAALVM_HOME` and `JAVA_HOME` set to a GraalVM 25 installation
+- `NativeCorpusIT` of `pm-e2e` (run by the command above; skipped with its reason when no native build exists) compares
+  the list of resources the native build embeds (`embedded-resources.json` beside the native-image source JAR, switched
+  on by the native profile of `pm-mcp-server`) with the files of the `pm-corpus` JAR the build used and the item schema
+  of `pm-core`; a file of the corpus that `quarkus.native.resources.includes` leaves out fails it.
 - The native layout of `pm-e2e` needs `pm-mcp`, `pm-operator` and `pm-exec` as native binaries, which this
   repository no longer builds: it takes them from a checkout of `plan-marshall/pm-mcp-clients` **beside this
   repository** (`../pm-mcp-clients`, or `-Dpm.clients.checkout=<path>`), built there with `./mvnw verify -Pnative`.
