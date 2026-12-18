@@ -236,6 +236,9 @@
             <id>native</id>
             <properties>
                 <quarkus.native.enabled>true</quarkus.native.enabled>
+                <!-- The list of the resources the image embeds, written beside the native-image source JAR as
+                     embedded-resources.json: NativeCorpusIT of pm-e2e compares it with the corpus -->
+                <quarkus.native.additional-build-args>-H:+GenerateEmbeddedResourcesFile</quarkus.native.additional-build-args>
             </properties>
         </profile>
         <!-- Runs the *IT tests (@QuarkusIntegrationTest) against the packaged application -->
