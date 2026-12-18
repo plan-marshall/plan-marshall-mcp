@@ -206,7 +206,13 @@ re-enable any of these, never weaken the guards of the parent, and never add a d
 organisation's registry, without the user's explicit decision.
 
 CI: reusable workflows from `cuioss/cuioss-organization`, pinned by full SHA with a version comment;
-configuration in `.github/project.yml`. CodeRabbit is configured by `.coderabbit.yaml`. The required checks are those of
+configuration in `.github/project.yml`. The workflow `Native Build` (`.github/workflows/native-build.yml`) is the one
+of its own, because cuioss-organization has no native build: it builds `pm-mcpd` with `-Pnative` on Linux (GraalVM
+Community 25) and runs the integration tests of `pm-mcp-server` and `pm-e2e` on the binary, `NativeCorpusIT` among them
+(not skipped there). It runs on every push to `main`, weekly (Mondays) and by hand (`gh workflow run native-build.yml`);
+it is not a required check and not in the merge queue, because the build is long. Its result is read as the check
+`Native Build / native` on the commit it built (a push's commit, or the head of `main` for the weekly run) and under
+Actions; the reports are its artifact `native-build-reports`. CodeRabbit is configured by `.coderabbit.yaml`. The required checks are those of
 the ruleset `main-branch-protection`, which is their only authoritative list: read them with
 `gh api repos/plan-marshall/plan-marshall-mcp/rulesets` and the ruleset's id.
 
