@@ -12,6 +12,7 @@ package de.planmarshall.mcp.server.corpus;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
 import java.net.URI;
@@ -39,20 +40,21 @@ import org.junit.jupiter.api.Test;
 class PackagedCorpusTest {
 
     private static final String CORPUS = "corpus";
-    private static final String SCHEMA = CORPUS + "/" + CorpusValidator.ITEM_SCHEMA;
+    /** A context file every corpus holds, which marks the root of the packaged corpus. */
+    private static final String MARKER = CORPUS + "/context/grading/judge.md";
 
     /** Runs the action on the root of the packaged corpus, whether the class path holds a directory or a JAR. */
     private static <T> T onCorpus(CorpusAction<T> action) throws IOException, URISyntaxException {
-        var schema = PackagedCorpusTest.class.getClassLoader().getResource(SCHEMA);
-        assertNotNull(schema, "the item schema is packaged below corpus/");
-        var uri = schema.toURI();
+        var marker = PackagedCorpusTest.class.getClassLoader().getResource(MARKER);
+        assertNotNull(marker, "the corpus is packaged below corpus/");
+        var uri = marker.toURI();
         if ("jar".equals(uri.getScheme())) {
             var jar = URI.create(uri.toString().substring(0, uri.toString().indexOf("!/")));
             try (FileSystem fs = FileSystems.newFileSystem(jar, Map.of())) {
                 return action.run(fs.getPath(CORPUS));
             }
         }
-        // <classes>/corpus/schema/verification-item.schema.json: three levels below the corpus root
+        // <classes>/corpus/context/grading/judge.md: three levels below the corpus root
         return action.run(Path.of(uri).getParent().getParent());
     }
 
@@ -70,11 +72,21 @@ class PackagedCorpusTest {
         var items = onCorpus(root -> {
             try (Stream<Path> files = Files.walk(root)) {
                 return files.filter(file -> file.toString().endsWith(".json"))
-                        .filter(file -> !root.relativize(file).startsWith("schema")).count();
+                        .filter(file -> !root.relativize(file).startsWith("context")).count();
             }
         });
 
         assertFalse(items == 0, "the validation above is not vacuous");
+    }
+
+    @Test
+    @DisplayName("the item schema is the resource of pm-core, not a file of the corpus")
+    void itemSchemaIsNotPackagedWithTheCorpus() {
+        var loader = PackagedCorpusTest.class.getClassLoader();
+
+        assertNull(loader.getResource(CORPUS + "/schema"), "the corpus holds no schema directory");
+        assertNotNull(CorpusValidator.class.getResource("verification-item.schema.json"),
+                "pm-core carries the item schema");
     }
 
     @Test
