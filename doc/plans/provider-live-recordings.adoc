@@ -1,0 +1,40 @@
+= The live recordings the provider adapters wait for, and the wiring of the findings responder
+:nofooter:
+
+link:README.adoc[Work packages of `plan-marshall-mcp`] » `provider-live-recordings`
+
+[horizontal]
+Roadmap item:: the provider adapters of `pm-mcp-core` run against real forges and the findings contract is wired in the assembly (link:../../../plan-marshall-documentation/doc/roadmap.adoc[Roadmap])
+Where:: pm-e2e (the live run against GitHub, GitLab, Forgejo or Gitea); pm-mcp-server (the findings wiring)
+Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
+
+The providers epic of `pm-mcp-core` (`pm-mcp-core-providers`, closed on 2026-12-19) shipped the adapters on hand-authored fixtures and a few public recordings. What follows is what no unit test there can settle: a recorded answer of a real forge, or a call only the assembly can make. Each task states what is assumed today; a recording that refutes an assumption is a pull request in `pm-mcp-core`, not a workaround here.
+
+== Tasks
+
+* *Forgejo and Gitea, authenticated and write shapes*: record the answers of a Forgejo instance and of a Gitea instance for the pull request merge (the `409`, `405` and `422` bodies), the pull request list with and without a `state` filter, the issue comments (unpaged, ascending), the statuses history order and the contents shapes. Today only the unauthenticated `GET /api/v1/version` is recorded (`codeberg.org`, `gitea.com`). Assumptions: ADR `provider-forgejo/003` and `provider-forgejo/005`. One open question the recording settles: whether a Forgejo merge `409` with an unchanged head can name a cause other than a conflict (`ForgejoCiProvider.refusalOfHead` reads it as `conflict`).
+  Proof: each recorded response is a golden file of `pm-mcp-core` that a test reads, and the ADR drops the row from its list of assumptions.
+* *A second GitLab instance for the host probe*: record the unauthenticated `GET /api/v4/version` of a self-hosted GitLab that is not `gitlab.com`. The `x-gitlab-meta` rule of `GitLabHostProbe` rests on one instance (`gitlab.com`, 2026-12-18); `salsa.debian.org` was behind a browser check and `invent.kde.org` and `gitlab.gnome.org` were unreachable.
+  Proof: the response, with its headers, is recorded beside the `gitlab.com` one; a stock instance without the header is a defect to report to `pm-mcp-core`.
+* *GitLab with `squash_option: always`*: record the merge answer of a project whose `squash_option` is `always` when the call sends `squash=false`. `GitLabCiProvider` sends `squash=false` and no recording shows what a fixed `squash_option` does with it (watch L3-17 of the providers epic).
+  Proof: the recorded answer, and the ADR of the closed class states the reading.
+* *GitHub, the required flag and the code scanning reads*: record the GraphQL `isRequired` answer of a check on a pull request whose base requires it, a required check that has not reported yet, and the code scanning analyses read with `ref=<head commit sha>` (the adapter passes a bare commit id; the alerts use `refs/pull/N/merge`). Today `GitHubCiProvider` answers `blocked` for a required check not yet reported, and the code scanning status reads `undecidable` if GitHub rejects a bare commit id.
+  Proof: the recorded answers, and the two assumptions leave ADR `provider-github/005`.
+* *The findings responder in the assembly*: `FindingResponder.respond` of `pm-core` returns a `Transmission` since PLAN-PV-19 (`pm-mcp-core` #1088). The assembly registers the responder of the code scanning provider with the finding registry, writes the returned outcome and reason into the finding's `transmitOutcome` and `transmitReason`, and a refusal is a value it records, never an exception.
+  Proof: a component test with the registry shows a refused dismissal on a finding and the closed reason; `Finding` accepts a refusal without a reason while `Transmission` does not, which the wiring must not rely on (the minor L1-1 of PLAN-PV-19).
+
+== Not in this package
+
+The fetch of a pinned commit with a credential waits for the library `git-document-repository` (its `GitFetchCommitInput` has no credential member); the change request is in the inbox of its orchestrator epic. When the library carries the member, the facade change is a plan of `pm-mcp-core`, and the intake's call with the credential of the entry whose origin is the source host is the assembly's.
+
+== Trace
+
+The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
+
+* Specification: link:../../../pm-mcp-core/doc/Specification.adoc[the specification of `pm-mcp-core`] for the provider adapters and the findings contract
+* Watch: link:../../../pm-mcp-core/doc/ImplementationWatch.adoc[the implementation watch of `pm-mcp-core`]
+* Landing records: the `landings/` of the archived epic `pm-mcp-core-providers` (PLAN-PV-08, -16, -17, -18, -19) in `pm-mcp-core`
+
+== Done When
+
+Every recording above is in `pm-mcp-core` as a golden file or is named `unreachable` with its reason; every assumption a recording settled is removed from its ADR; every refutation has a pull request in `pm-mcp-core`; the responder is wired and its component test is green.
