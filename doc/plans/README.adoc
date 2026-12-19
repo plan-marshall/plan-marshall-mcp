@@ -135,6 +135,12 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |`lifecycle-wiring`; `pm-mcp-core` / `enrolment-store`
 |Milestone 3
 
+|link:provider-live-recordings.adoc[`provider-live-recordings`]
+|The recorded answers of real forges that the provider adapters of `pm-mcp-core` still assume (Forgejo and Gitea write shapes, a second GitLab instance, GitLab `squash_option: always`, GitHub `isRequired` and the analyses read), and the findings responder wired in the assembly
+|`open`
+|nothing
+|none: owed by the closed epic `pm-mcp-core-providers`
+
 |`question-corpus-public-datasets`
 |The question corpus rebuilt on public datasets
 |`done`
