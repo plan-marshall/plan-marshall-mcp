@@ -31,8 +31,8 @@ The fetch of a pinned commit with a credential waits for the library `git-docume
 
 The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
 
-* Specification: link:../../../pm-mcp-core/doc/specification/[the specifications of `pm-mcp-core`] for the provider adapters and the findings contract
-* Watch: link:../../../pm-mcp-core/doc/implementation-watch/[the implementation watch of `pm-mcp-core`]
+* Specification: link:../../../pm-mcp-core/doc/Specification.adoc[the specification of `pm-mcp-core`] for the provider adapters and the findings contract
+* Watch: link:../../../pm-mcp-core/doc/ImplementationWatch.adoc[the implementation watch of `pm-mcp-core`]
 * Landing records: the `landings/` of the archived epic `pm-mcp-core-providers` (PLAN-PV-08, -16, -17, -18, -19) in `pm-mcp-core`
 
 == Done When
