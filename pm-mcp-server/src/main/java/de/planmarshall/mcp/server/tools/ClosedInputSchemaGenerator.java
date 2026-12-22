@@ -12,7 +12,6 @@ package de.planmarshall.mcp.server.tools;
 import java.util.List;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkiverse.mcp.server.ToolManager.ToolInfo;
 import io.quarkiverse.mcp.server.http.runtime.HttpInputSchemaGenerator;
 import io.quarkiverse.mcp.server.http.runtime.McpParamHeaderMetadata;
@@ -22,6 +21,7 @@ import io.quarkiverse.mcp.server.runtime.SchemaGeneratorConfigCustomizer;
 import io.quarkus.arc.All;
 import io.vertx.core.json.JsonObject;
 import jakarta.inject.Singleton;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Closes the input schema the MCP server generates for annotated tools ({@code @Tool}): the generated schema

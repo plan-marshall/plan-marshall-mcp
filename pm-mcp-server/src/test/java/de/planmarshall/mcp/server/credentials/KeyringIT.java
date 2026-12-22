@@ -23,8 +23,6 @@ import java.util.Set;
 import java.util.UUID;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.planmarshall.api.MachinePaths;
 import de.planmarshall.core.service.AuditSink;
 import de.planmarshall.mcp.server.test.DaemonProcess;
@@ -40,6 +38,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Gates 4 and 5 from the packaged daemon (runner JAR or native {@code pm-mcpd}, started as a process with its own
@@ -103,13 +103,11 @@ class KeyringIT {
     }
 
     private static Set<String> fieldNames(JsonNode node) {
-        var names = new HashSet<String>();
-        node.fieldNames().forEachRemaining(names::add);
-        return names;
+        return new HashSet<>(node.propertyNames());
     }
 
     private static String status(UdsHttp.Response response) throws IOException {
-        return JSON.readTree(response.body()).path("status").asText();
+        return JSON.readTree(response.body()).path("status").asString();
     }
 
     @Test
@@ -119,7 +117,7 @@ class KeyringIT {
             var response = credential(daemon, "GET", null);
 
             assertEquals(409, response.status(), response.body() + daemon.output());
-            assertEquals("onboarding_incomplete", JSON.readTree(response.body()).path("error").asText(),
+            assertEquals("onboarding_incomplete", JSON.readTree(response.body()).path("error").asString(),
                     response.body());
         }
     }
@@ -154,13 +152,13 @@ class KeyringIT {
                 assertEquals(204, put.status(), put.body() + daemon.output());
                 assertEquals(200, read.status(), read.body() + daemon.output());
                 var entry = JSON.readTree(read.body());
-                var store = entry.path("store").asText();
+                var store = entry.path("store").asString();
                 values.put("store", store);
                 assertEquals(Set.of("status", "store"), fieldNames(entry), read.body());
                 boolean roundTrip = "present".equals(status(read)) && replace.status() == 204
                         && replaced.status() == 200 && "present".equals(status(replaced))
                         && delete.status() == 204 && gone.status() == 200 && "not_found".equals(status(gone))
-                        && store.equals(JSON.readTree(gone.body()).path("store").asText());
+                        && store.equals(JSON.readTree(gone.body()).path("store").asString());
                 values.put("round_trip", roundTrip);
                 boolean secretFree = true;
                 for (var response : List.of(put, read, replace, replaced, delete, gone, malformed, mistyped,

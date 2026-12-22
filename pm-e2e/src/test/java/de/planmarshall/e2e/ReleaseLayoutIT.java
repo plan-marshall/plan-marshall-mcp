@@ -14,26 +14,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Set;
 import java.util.TreeSet;
 
-
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
  * The release layout end to end: {@code pm-operator runtime start} brings {@code pm-mcpd} up on demand,
- * {@code pm-operator status --json} reports it, a host round trip through {@code pm-mcp serve --client neutral}
- * over real {@code stdio} (initialize, tools/list, tools/call {@code hello}) answers correctly,
- * {@code pm-operator runtime stop} is refused without an interactive terminal (an operator act), and the daemon
- * stops on its termination signal. Writes {@code target/verification-results/e2e-release-layout-<mode>.json}.
+ * {@code pm-operator status --json} reports it, a session-opening MCP round trip over the runtime's Unix socket
+ * (initialize, tools/list, tools/call {@code hello}) answers correctly, {@code pm-operator runtime stop} is refused
+ * without an interactive terminal (an operator act), and the daemon stops on its termination signal. Writes
+ * {@code target/verification-results/e2e-release-layout-<mode>.json}.
  */
-@DisplayName("Release layout: operator, relay and daemon")
+@DisplayName("Release layout: operator and daemon")
 class ReleaseLayoutIT {
 
     private static final Duration WAIT = Duration.ofSeconds(30);
@@ -44,8 +41,8 @@ class ReleaseLayoutIT {
 
     @ParameterizedTest(name = "{0}")
     @EnumSource(ReleaseLayout.Mode.class)
-    @DisplayName("starts on demand, reports status, relays a host session, and stops")
-    void shouldRunReleaseLayout(ReleaseLayout.Mode mode, @TempDir Path workspace) throws Exception {
+    @DisplayName("starts on demand, reports status, serves MCP over the socket, and stops")
+    void shouldRunReleaseLayout(ReleaseLayout.Mode mode) throws Exception {
         try (var layout = ReleaseLayout.stage(mode)) {
             var values = new LinkedHashMap<String, Object>();
             values.put("mode", mode.label());
@@ -66,43 +63,43 @@ class ReleaseLayoutIT {
             var json = ReleaseLayout.json(status);
             var pid = layout.runtimePid().orElseThrow();
             assertEquals(pid, json.path("pid").asLong(), status.stdout());
-            assertEquals("unix", json.path("listener").asText(), status.stdout());
-            assertEquals(layout.socket().toString(), json.path("socket_path").asText(), status.stdout());
-            assertFalse(json.path("version").asText().isBlank(), status.stdout());
+            assertEquals("unix", json.path("listener").asString(), status.stdout());
+            assertEquals(layout.socket().toString(), json.path("socket_path").asString(), status.stdout());
+            assertFalse(json.path("version").asString().isBlank(), status.stdout());
             assertFalse(json.path("web").path("enabled").asBoolean(true), status.stdout());
             values.put("status_ms", status.millis());
             values.put("daemon_pid", pid);
 
-            try (var relay = StdioPeer.start(layout.command("pm-mcp", "serve", "--client", "neutral"),
-                         layout.environment(), workspace)) {
-                var t0 = System.nanoTime();
-                relay.send("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":"
-                        + "\"2025-11-25\",\"clientInfo\":{\"name\":\"e2e\",\"version\":\"1\"},\"capabilities\":{}}}");
-                var initialize = relay.response(1, WAIT);
-                var t1 = System.nanoTime();
-                relay.send("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}");
-                relay.send("{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}");
-                var list = relay.response(2, WAIT);
-                var t2 = System.nanoTime();
-                relay.send("{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"hello\","
-                        + "\"arguments\":{\"name\":\"Release\"}}}");
-                var call = relay.response(3, WAIT);
-                var t3 = System.nanoTime();
+            var token = Files.readString(layout.base().resolve("run/runtime.token")).strip();
+            var t0 = System.nanoTime();
+            var initResponse = UdsMcp.post(layout.socket(), token,
+                    UdsMcp.initialize(1, UdsMcp.SESSION_PROTOCOL, "e2e"), null);
+            var initialize = UdsMcp.result(initResponse.body());
+            var t1 = System.nanoTime();
+            assertEquals(200, initResponse.status(), initResponse.body());
+            var listResponse = UdsMcp.post(layout.socket(), token, UdsMcp.message(2, "tools/list"),
+                    UdsMcp.SESSION_PROTOCOL);
+            var list = UdsMcp.result(listResponse.body());
+            var t2 = System.nanoTime();
+            assertEquals(200, listResponse.status(), listResponse.body());
+            var callResponse = UdsMcp.post(layout.socket(), token,
+                    UdsMcp.call(3, "hello", UdsMcp.object().put("name", "Release")), UdsMcp.SESSION_PROTOCOL);
+            var call = UdsMcp.result(callResponse.body());
+            var t3 = System.nanoTime();
+            assertEquals(200, callResponse.status(), callResponse.body());
 
-                assertEquals("plan-marshall-mcp", initialize.path("result").path("serverInfo").path("name").asText(),
-                        initialize.toString());
-                var tools = new TreeSet<String>();
-                list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asText()));
-                assertTrue(tools.contains("hello"), tools.toString());
-                assertTrue(tools.containsAll(CORE_TOOLS), tools.toString());
-                assertEquals("Hello, Release!", call.path("result").path("content").path(0).path("text").asText(),
-                        call.toString());
-                assertEquals(0, relay.closeAndWait(WAIT), relay.stderr().toString());
-                values.put("relay_initialize_ms", (t1 - t0) / 1_000_000);
-                values.put("relay_tools_list_ms", (t2 - t1) / 1_000_000);
-                values.put("relay_hello_call_ms", (t3 - t2) / 1_000_000);
-                values.put("tools_listed", tools.size());
-            }
+            assertEquals("plan-marshall-mcp", initialize.path("result").path("serverInfo").path("name").asString(),
+                    initialize.toString());
+            var tools = new TreeSet<String>();
+            list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asString()));
+            assertTrue(tools.contains("hello"), tools.toString());
+            assertTrue(tools.containsAll(CORE_TOOLS), tools.toString());
+            assertEquals("Hello, Release!", call.path("result").path("content").path(0).path("text").asString(),
+                    call.toString());
+            values.put("mcp_initialize_ms", (t1 - t0) / 1_000_000);
+            values.put("mcp_tools_list_ms", (t2 - t1) / 1_000_000);
+            values.put("mcp_hello_call_ms", (t3 - t2) / 1_000_000);
+            values.put("tools_listed", tools.size());
 
             // runtime stop is an operator act: without an interactive terminal it is refused, and the daemon
             // is stopped by its termination signal instead

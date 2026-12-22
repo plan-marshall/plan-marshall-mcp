@@ -21,8 +21,6 @@ import java.util.Map;
 import java.util.UUID;
 
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import de.cuioss.test.juli.LogAsserts;
 import de.cuioss.test.juli.TestLogLevel;
 import de.cuioss.test.juli.junit5.EnableTestLogger;
@@ -45,6 +43,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The resource methods against real stores; the HTTP binding and the authentication are supplied by
@@ -67,7 +66,7 @@ class CredentialsResourceTest {
         resource = new CredentialsResource(new FileSecretStore(base.resolve("credentials")));
     }
 
-    private static String json(Object entity) throws JsonProcessingException {
+    private static String json(Object entity) {
         return JSON.writeValueAsString(entity);
     }
 
@@ -75,7 +74,7 @@ class CredentialsResourceTest {
      * Put, status, replace, status, delete, status through the resource; every answer is checked for
      * the two secrets.
      */
-    private static void assertStatusNeverRevealsTheSecret(SecretStore store) throws JsonProcessingException {
+    private static void assertStatusNeverRevealsTheSecret(SecretStore store) {
         var resource = new CredentialsResource(store);
         var first = "first-" + UUID.randomUUID();
         var second = "second-" + UUID.randomUUID();

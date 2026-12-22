@@ -10,18 +10,19 @@
 package de.planmarshall.e2e;
 
 import java.io.IOException;
-import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
 
-import com.fasterxml.jackson.core.JsonFactory;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * Writes the figures an IT measured to {@code target/verification-results/<item>.json}.
  */
 final class VerificationResults {
+
+    private static final ObjectMapper JSON = new ObjectMapper();
 
     private VerificationResults() {
     }
@@ -33,27 +34,22 @@ final class VerificationResults {
      * @throws IOException on a write failure
      */
     static void write(String item, Map<String, Object> values, boolean pass) throws IOException {
-        var json = new StringWriter();
-        try (var generator = new JsonFactory().createGenerator(json)) {
-            generator.useDefaultPrettyPrinter();
-            generator.writeStartObject();
-            generator.writeStringField("item", item);
-            generator.writeStringField("os", System.getProperty("os.name"));
-            generator.writeStringField("arch", System.getProperty("os.arch"));
-            generator.writeObjectFieldStart("values");
-            for (var entry : values.entrySet()) {
-                switch (entry.getValue()) {
-                    case null -> generator.writeNullField(entry.getKey());
-                    case Boolean b -> generator.writeBooleanField(entry.getKey(), b);
-                    case Long l -> generator.writeNumberField(entry.getKey(), l);
-                    case Integer i -> generator.writeNumberField(entry.getKey(), i);
-                    default -> generator.writeStringField(entry.getKey(), entry.getValue().toString());
-                }
+        var root = JSON.createObjectNode();
+        root.put("item", item);
+        root.put("os", System.getProperty("os.name"));
+        root.put("arch", System.getProperty("os.arch"));
+        var valueNode = root.putObject("values");
+        for (var entry : values.entrySet()) {
+            switch (entry.getValue()) {
+                case null -> valueNode.putNull(entry.getKey());
+                case Boolean b -> valueNode.put(entry.getKey(), b);
+                case Long l -> valueNode.put(entry.getKey(), l);
+                case Integer i -> valueNode.put(entry.getKey(), i);
+                default -> valueNode.put(entry.getKey(), entry.getValue().toString());
             }
-            generator.writeEndObject();
-            generator.writeBooleanField("pass", pass);
-            generator.writeEndObject();
         }
+        root.put("pass", pass);
+        var json = JSON.writerWithDefaultPrettyPrinter().writeValueAsString(root);
         var directory = Files.createDirectories(Path.of("target", "verification-results"));
         Files.writeString(directory.resolve(item + ".json"), json + "\n");
     }

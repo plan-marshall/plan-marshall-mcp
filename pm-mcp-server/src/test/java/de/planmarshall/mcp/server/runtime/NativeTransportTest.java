@@ -28,6 +28,7 @@ class NativeTransportTest {
     @Test
     @EnabledOnOs({OS.MAC, OS.LINUX})
     @DisplayName("offers the platform's native transport with domain sockets")
+    @SuppressWarnings("deprecation")
     void shouldOfferNativeTransport() {
         var transport = new NativeTransport();
 
@@ -45,8 +46,8 @@ class NativeTransportTest {
         } finally {
             group.shutdownGracefully();
         }
-        var channel = transport.datagramChannel();
-        assertNotNull(channel);
+        assertNotNull(transport.ioHandlerFactory());
+        assertNotNull(transport.datagramChannelFactory());
         assertNotNull(transport.datagramChannel(InternetProtocolFamily.IPv4));
     }
 }

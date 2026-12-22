@@ -22,9 +22,9 @@ import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -80,8 +80,8 @@ class JobChainIT {
                 var refused = refusalReported(worker);
                 var report = launchReport(worker.stderr());
                 values.put("launch_report", report == null ? null : report.toString());
-                values.put("confinement", report == null ? null : report.path("confinement").asText());
-                values.put("landlock_abi", report == null ? null : report.path("landlock_abi").asText());
+                values.put("confinement", report == null ? null : report.path("confinement").asString());
+                values.put("landlock_abi", report == null ? null : report.path("landlock_abi").asString());
                 values.put("same_pid_after_execve", report != null
                         && report.path("pid").asLong() == worker.process().pid());
                 values.put("socket_connect", refused);
@@ -89,7 +89,7 @@ class JobChainIT {
                 values.put("relay_exit", exit);
                 VerificationResults.write("gate13-job-chain-socket-connect-" + mode.label(), values, refused);
 
-                assertTrue(report != null && "launched".equals(report.path("pm_exec").asText()),
+                assertTrue(report != null && "launched".equals(report.path("pm_exec").asString()),
                         worker.stderr().toString());
                 assertTrue(refused, worker.stderr() + layout.daemonLog());
                 assertEquals(1, exit, worker.stderr().toString());
@@ -116,7 +116,7 @@ class JobChainIT {
             if (line.startsWith("{\"pm_exec\"")) {
                 try {
                     return json.readTree(line);
-                } catch (JsonProcessingException _) {
+                } catch (JacksonException _) {
                     return null;
                 }
             }
