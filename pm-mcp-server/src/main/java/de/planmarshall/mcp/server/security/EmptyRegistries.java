@@ -14,9 +14,10 @@ import java.util.Optional;
 
 import de.planmarshall.runtime.security.DeviceRegistry;
 import de.planmarshall.runtime.security.JobTokenRegistry;
-import io.quarkus.arc.DefaultBean;
+import jakarta.annotation.Priority;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
+import jakarta.enterprise.inject.Reserve;
 
 /**
  * Default registries until the job records and the web device store exist: no job token and no device secret
@@ -28,14 +29,16 @@ import jakarta.enterprise.inject.Produces;
 public class EmptyRegistries {
 
     @Produces
-    @DefaultBean
+    @Reserve
+    @Priority(0)
     @ApplicationScoped
     JobTokenRegistry noJobs() {
         return _ -> Optional.empty();
     }
 
     @Produces
-    @DefaultBean
+    @Reserve
+    @Priority(0)
     @ApplicationScoped
     DeviceRegistry noDevices() {
         return _ -> Optional.empty();

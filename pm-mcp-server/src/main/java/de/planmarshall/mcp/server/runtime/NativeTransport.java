@@ -19,12 +19,12 @@ import io.netty.bootstrap.ServerBootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFactory;
 import io.netty.channel.EventLoopGroup;
+import io.netty.channel.IoHandlerFactory;
 import io.netty.channel.ServerChannel;
 import io.netty.channel.socket.DatagramChannel;
 import io.netty.channel.socket.InternetProtocolFamily;
 import io.vertx.core.datagram.DatagramSocketOptions;
-import io.vertx.core.net.ClientOptionsBase;
-import io.vertx.core.net.NetServerOptions;
+import io.vertx.core.net.TcpConfig;
 import io.vertx.core.spi.transport.Transport;
 
 /**
@@ -38,6 +38,7 @@ import io.vertx.core.spi.transport.Transport;
  *
  * @since 0.1
  */
+@SuppressWarnings("deprecation")
 public class NativeTransport implements Transport {
 
     private final Transport delegate;
@@ -108,18 +109,23 @@ public class NativeTransport implements Transport {
     }
 
     @Override
+    public IoHandlerFactory ioHandlerFactory() {
+        return delegate.ioHandlerFactory();
+    }
+
+    @Override
     public EventLoopGroup eventLoopGroup(int type, int nThreads, ThreadFactory threadFactory, int ioRatio) {
         return delegate.eventLoopGroup(type, nThreads, threadFactory, ioRatio);
     }
 
     @Override
-    public DatagramChannel datagramChannel() {
-        return delegate.datagramChannel();
+    public DatagramChannel datagramChannel(InternetProtocolFamily family) {
+        return delegate.datagramChannel(family);
     }
 
     @Override
-    public DatagramChannel datagramChannel(InternetProtocolFamily family) {
-        return delegate.datagramChannel(family);
+    public ChannelFactory<? extends DatagramChannel> datagramChannelFactory() {
+        return delegate.datagramChannelFactory();
     }
 
     @Override
@@ -138,12 +144,12 @@ public class NativeTransport implements Transport {
     }
 
     @Override
-    public void configure(ClientOptionsBase options, boolean domainSocket, Bootstrap bootstrap) {
+    public void configure(TcpConfig options, boolean domainSocket, Bootstrap bootstrap) {
         delegate.configure(options, domainSocket, bootstrap);
     }
 
     @Override
-    public void configure(NetServerOptions options, boolean domainSocket, ServerBootstrap bootstrap) {
+    public void configure(TcpConfig options, boolean domainSocket, ServerBootstrap bootstrap) {
         delegate.configure(options, domainSocket, bootstrap);
     }
 }
