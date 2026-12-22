@@ -21,7 +21,7 @@ import java.util.TreeMap;
 import java.util.zip.ZipFile;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -100,7 +100,7 @@ class NativeCorpusIT {
                     || resource.path("entries").isEmpty()) {
                 continue;
             }
-            files.put(resource.path("name").asText(), resource.path("entries").get(0).path("size").asLong());
+            files.put(resource.path("name").asString(), resource.path("entries").get(0).path("size").asLong());
         }
         return files;
     }

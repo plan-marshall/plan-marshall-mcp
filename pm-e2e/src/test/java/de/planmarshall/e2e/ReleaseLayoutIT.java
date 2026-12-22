@@ -66,9 +66,9 @@ class ReleaseLayoutIT {
             var json = ReleaseLayout.json(status);
             var pid = layout.runtimePid().orElseThrow();
             assertEquals(pid, json.path("pid").asLong(), status.stdout());
-            assertEquals("unix", json.path("listener").asText(), status.stdout());
-            assertEquals(layout.socket().toString(), json.path("socket_path").asText(), status.stdout());
-            assertFalse(json.path("version").asText().isBlank(), status.stdout());
+            assertEquals("unix", json.path("listener").asString(), status.stdout());
+            assertEquals(layout.socket().toString(), json.path("socket_path").asString(), status.stdout());
+            assertFalse(json.path("version").asString().isBlank(), status.stdout());
             assertFalse(json.path("web").path("enabled").asBoolean(true), status.stdout());
             values.put("status_ms", status.millis());
             values.put("daemon_pid", pid);
@@ -89,13 +89,13 @@ class ReleaseLayoutIT {
                 var call = relay.response(3, WAIT);
                 var t3 = System.nanoTime();
 
-                assertEquals("plan-marshall-mcp", initialize.path("result").path("serverInfo").path("name").asText(),
+                assertEquals("plan-marshall-mcp", initialize.path("result").path("serverInfo").path("name").asString(),
                         initialize.toString());
                 var tools = new TreeSet<String>();
-                list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asText()));
+                list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asString()));
                 assertTrue(tools.contains("hello"), tools.toString());
                 assertTrue(tools.containsAll(CORE_TOOLS), tools.toString());
-                assertEquals("Hello, Release!", call.path("result").path("content").path(0).path("text").asText(),
+                assertEquals("Hello, Release!", call.path("result").path("content").path(0).path("text").asString(),
                         call.toString());
                 assertEquals(0, relay.closeAndWait(WAIT), relay.stderr().toString());
                 values.put("relay_initialize_ms", (t1 - t0) / 1_000_000);

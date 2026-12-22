@@ -61,11 +61,11 @@ class SessionlessRelayIT {
                 var call = relay.response(3, WAIT);
 
                 assertEquals("plan-marshall-mcp", discover.path("result").path("_meta")
-                        .path("io.modelcontextprotocol/serverInfo").path("name").asText(), discover.toString());
+                        .path("io.modelcontextprotocol/serverInfo").path("name").asString(), discover.toString());
                 var tools = new TreeSet<String>();
-                list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asText()));
+                list.path("result").path("tools").forEach(tool -> tools.add(tool.path("name").asString()));
                 assertTrue(tools.contains("hello"), list.toString());
-                assertEquals("Hello, Sessionless!", call.path("result").path("content").path(0).path("text").asText(),
+                assertEquals("Hello, Sessionless!", call.path("result").path("content").path(0).path("text").asString(),
                         call.toString());
                 assertEquals(0, relay.closeAndWait(WAIT), relay.stderr().toString());
                 values.put("tools_listed", tools.size());

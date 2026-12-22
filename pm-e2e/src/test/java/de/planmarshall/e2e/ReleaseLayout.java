@@ -31,9 +31,9 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Assumptions;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * The release layout under test: a temporary {@code <PM_MCP_HOME>/bin} with {@code pm-mcp}, {@code pm-operator},
