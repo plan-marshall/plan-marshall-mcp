@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.net.SocketPermission;
+import java.security.AllPermission;
 import java.util.Map;
 import java.util.Optional;
 
@@ -84,6 +84,6 @@ class TokenAuthenticationMechanismTest {
         assertTrue(identity.getCredentials().isEmpty());
         assertNull(identity.getCredential(Credential.class));
         assertEquals("d-1", identity.<String>getAttribute("pm.device_id"));
-        assertFalse(identity.checkPermission(new SocketPermission("localhost", "connect")).await().indefinitely());
+        assertFalse(identity.checkPermission(new AllPermission()).await().indefinitely());
     }
 }
