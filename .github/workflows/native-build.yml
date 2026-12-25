@@ -35,13 +35,15 @@ jobs:
         with:
           persist-credentials: false
 
-      # GraalVM Community 25, the version the native build of this repository is made and checked with (CLAUDE.md);
-      # setup-java sets JAVA_HOME and GRAALVM_HOME.
-      - name: Set up GraalVM 25
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      # Mandrel 25, the GraalVM distribution Quarkus builds and tests with, in its latest release: Quarkus raises the
+      # oldest version it accepts (4.0.2.1 refuses anything below 25.0.4). Not setup-java: it offers no Mandrel, and its
+      # GraalVM Community stops at 25.0.2, because the later releases are named differently. The action sets JAVA_HOME
+      # and GRAALVM_HOME.
+      - name: Set up Mandrel 25
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
         with:
           java-version: '25'
-          distribution: 'graalvm-community'
+          distribution: 'mandrel'
 
       # The wrapper downloads Maven from repo.maven.apache.org on a cold cache and does not retry; a refused download
       # failed the first run of this job within a second. This step retries it, with a growing pause, as the reusable
