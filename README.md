@@ -59,7 +59,7 @@ See [Technology Requirements](https://github.com/plan-marshall/plan-marshall-doc
 # Integration tests against the packaged daemon and the client JARs
 ./mvnw clean verify -Pintegration-tests
 
-# Native binaries and the integration tests against them (GRAALVM_HOME and JAVA_HOME point to GraalVM 25)
+# Native binaries and the integration tests against them (GRAALVM_HOME and JAVA_HOME point to GraalVM or Mandrel 25.0.4 or later)
 ./mvnw clean verify -Pnative,integration-tests
 
 # Pre-commit: license headers and OpenRewrite recipes - review and commit the resulting diff

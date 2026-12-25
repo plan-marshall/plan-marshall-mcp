@@ -62,7 +62,7 @@ Never hard-code build tool invocations; use the resolved canonical commands belo
 - Coverage: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pcoverage"`
 - Tests (one module): `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "test -pl <module-path> -am"`
 - Integration tests: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pintegration-tests"`
-- Native binaries and their integration tests: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pnative,integration-tests"` with `GRAALVM_HOME` and `JAVA_HOME` set to a GraalVM 25 installation
+- Native binaries and their integration tests: `python3 .plan/execute-script.py plan-marshall:build-maven:maven run --command-args "verify -Pnative,integration-tests"` with `GRAALVM_HOME` and `JAVA_HOME` set to a GraalVM or Mandrel installation, 25.0.4 or later (Quarkus refuses older ones)
 - `NativeCorpusIT` of `pm-e2e` (run by the command above; skipped with its reason when no native build exists) compares
   the list of resources the native build embeds (`embedded-resources.json` beside the native-image source JAR, switched
   on by the native profile of `pm-mcp-server`) with the files of the `pm-corpus` JAR the build used and the item schema
@@ -207,8 +207,8 @@ organisation's registry, without the user's explicit decision.
 
 CI: reusable workflows from `cuioss/cuioss-organization`, pinned by full SHA with a version comment;
 configuration in `.github/project.yml`. The workflow `Native Build` (`.github/workflows/native-build.yml`) is the one
-of its own, because cuioss-organization has no native build: it builds `pm-mcpd` with `-Pnative` on Linux (GraalVM
-Community 25) and runs the integration tests of `pm-mcp-server` and `pm-e2e` on the binary, `NativeCorpusIT` among them
+of its own, because cuioss-organization has no native build: it builds `pm-mcpd` with `-Pnative` on Linux (Mandrel
+25) and runs the integration tests of `pm-mcp-server` and `pm-e2e` on the binary, `NativeCorpusIT` among them
 (not skipped there). It runs on every push to `main`, weekly (Mondays) and by hand (`gh workflow run native-build.yml`);
 it is not a required check and not in the merge queue, because the build is long. Its result is read as the check
 `Native Build / native` on the commit it built (a push's commit, or the head of `main` for the weekly run) and under
