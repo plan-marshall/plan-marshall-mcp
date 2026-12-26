@@ -1,0 +1,42 @@
+= The runtime's share of the document review
+:nofooter:
+:docs: ../../../plan-marshall-documentation/doc
+:core: ../../../pm-mcp-core/doc
+:clients: ../../../pm-mcp-clients/doc
+
+link:README.adoc[Work packages of `plan-marshall-mcp`] » `doc-review-follow-ups`
+
+[horizontal]
+Where:: pm-mcp-server package `mcp.server.api`, resources `classpath:/workflows/`
+Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
+
+What the engine owes to this repository is listed in link:{core}/plans/owed-outside.adoc[Owed outside this repository] of `pm-mcp-core` (To `plan-marshall-mcp`), among it the unit text `review.pmwf`, the completion route and the served `catalogues[]`. The tasks here name only what these items have to meet beyond their rows there.
+
+== Tasks
+
+Each task names the milestone it serves; a package that depends on this one names the task it needs.
+
+* The state `review.propose` in the unit `review.pmwf` (Milestone 12): `review.open` leads to it while an `open` item has no proposal, its job `review-proposals` runs with the role `decompose`, and every outcome leads to `review.item` (link:{core}/specification/state-catalogue/17-epic-decomposition-and-review.adoc#state-review.propose[State Catalogue, `review.propose`]; link:{core}/specification/model-work/08-epic-coordination.adoc#epic-review[Model Work § The Review]). It needs the submit of the kind `review-proposals` of `pm-mcp-core`.
+  Proof: `StateCatalogueDriftTest` over the unit; a scenario with one item that has a proposal and one that has none, and one whose job ends `infeasible`.
+* `catalogues[]` in `GET /api/v1/config` only (Milestone 6): the resource `pm://project/config` of the workers' surface leaves it out (link:{core}/specification/domain-extensions/07-catalogues.adoc#catalogue-published-view[Domain Extensions § The Published View]).
+  Proof: a `@QuarkusTest` reads both and finds the member in the first alone.
+* A project's running and failed short landings in `GET /api/v1/projects/{project_id}`, each with its `landing_id`, and the acts of the hold `landing_failed` at `/projects/{project_id}/landings/{landing_id}/actions` (Milestone 10) (link:{docs}/specification/runtime-model/01-processes-and-transport.adoc#overview-resource[Runtime Model § Overview]; link:{docs}/specification/runtime-model/01-processes-and-transport.adoc#local-api[§ Local API]; link:{core}/specification/state-catalogue/18-plan-unit-axes-short-landings.adoc#state-catalogue-short-landings[State Catalogue, Short Landings]).
+  Proof: a `@QuarkusTest` with a running and a failed landing of one project: both are listed, only the failed one offers acts.
+* The task's kit in the task's activity (Milestone 14): the items the task got, each with the label that matched it, and the items of the plan's kit it did not get (link:{docs}/specification/runtime-model/01-processes-and-transport.adoc#local-api[Runtime Model § Local API]; link:{core}/specification/kits/04-levels-and-selection.adoc#kit-task[Kits § Plan and Task]).
+  Proof: a `@QuarkusTest` with a plan's kit of which one item matches the task and one does not.
+* The completion report `GET /api/v1/plans/{plan_id}/completion` with the plan's gaps, its waivers, its accepted baseline failures and its follow-up plans (Milestone 10) (link:{docs}/specification/runtime-model/01-processes-and-transport.adoc#completion-report[Runtime Model § Completion Report]).
+  Proof: a `@QuarkusTest` over an archived plan that has one of each, and over one that has none.
+* The scope of a harness bundle (Milestone 7 for `claude`, Milestone 14 for every harness): the machine's actions `harness_install`, `harness_update` and `harness_remove` take the scope `user` or `project`; without it the scope is `user`, or `project` for a harness that declares only that one, and a scope the harness does not declare is refused. The change plan is computed for that scope, and an install or update of the scope `project` is refused with `scope_active` while the project has running work (link:{clients}/specification/cli-and-security/01-cli-and-installer.adoc#harness-installer[CLI & Security § Harness Bundle Installer]).
+  Proof: a `@QuarkusTest` per scope, one of a harness with a single scope, and one that is refused with `scope_active` and leaves the target files and the install records unchanged.
+
+== Trace
+
+The starting set of the trace matrix of the project skill `traced-implementation` (link:{docs}/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
+
+* Requirements: link:{docs}/requirements/02-workflow.adoc#PM-WF-15[PM-WF-15], link:{docs}/requirements/02-workflow.adoc#PM-WF-21[PM-WF-21], link:{docs}/requirements/01-architecture.adoc#PM-ARCH-11[PM-ARCH-11], link:{docs}/requirements/03-skills.adoc#PM-SKILL-6[PM-SKILL-6], link:{docs}/requirements/10-distribution.adoc#PM-DIST-2[PM-DIST-2], link:{docs}/requirements/15-extensions-and-recipes.adoc#PM-EXT-9[PM-EXT-9]
+* Specification: the sections named with the tasks
+* Watch: link:{docs}/implementation-watch/runtime-model.adoc[Runtime Model]; link:{core}/implementation-watch/domain-extensions.adoc[Domain Extensions]; link:{clients}/implementation-watch/cli-and-security.adoc[CLI & Security]
+
+== Done When
+
+The proof of every task runs in the build.
