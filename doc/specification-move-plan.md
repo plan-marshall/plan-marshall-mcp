@@ -18,11 +18,6 @@ This plan covers the half of the move that belongs here. The client half (`pm-ap
 traceability, and its ADR 001 (`doc/adr/001-specifications-of-the-clients.adoc` there) records which sections it took.
 This half starts from that state.
 
-## Precondition
-
-Start only after the open review branch of the documents (`docs/review-2026-11-20`) has landed in every repository it
-touches. That review edits the documents this plan moves.
-
 ## What moves here
 
 The rule (operator decision): every section of a specification and every watch item lives in the repository whose
