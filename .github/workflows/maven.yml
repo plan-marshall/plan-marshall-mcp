@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    uses: cuioss/cuioss-organization/.github/workflows/reusable-maven-build.yml@1f142095c016fd3b323e5c155f774f0add812017 # v0.52.0
+    uses: cuioss/cuioss-organization/.github/workflows/reusable-maven-build.yml@7a0807a52678f0f1d56a40897bf1d07cb4cf002e # v0.54.1
     # No publishing credentials: plan-marshall-mcp publishes nothing to external repositories.
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
