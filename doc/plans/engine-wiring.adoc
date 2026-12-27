@@ -17,7 +17,7 @@ Status, milestone and dependencies:: in the link:README.adoc#packages[index], th
 The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
 
 * Requirements: link:../../../plan-marshall-documentation/doc/requirements/14-implementation.adoc#PM-IMPL-1[PM-IMPL-1], link:../../../plan-marshall-documentation/doc/requirements/01-architecture.adoc#PM-ARCH-4[PM-ARCH-4], link:../../../plan-marshall-documentation/doc/requirements/09-technology.adoc#PM-TECH-3[PM-TECH-3]
-* Specification: link:../../../plan-marshall-documentation/doc/specification/module-structure.adoc#dependency-rules[Module Structure § Dependency Rules]; link:../../../plan-marshall-documentation/doc/specification/module-structure.adoc#test-placement[§ Test Placement]
+* Specification: link:../../../plan-marshall-documentation/doc/specification/module-structure/04-rules-contracts-and-binaries.adoc#dependency-rules[Module Structure § Dependency Rules]; link:../../../plan-marshall-documentation/doc/specification/module-structure/04-rules-contracts-and-binaries.adoc#test-placement[§ Test Placement]
 * Watch: link:../../../plan-marshall-documentation/doc/implementation-watch/module-structure.adoc[Module Structure]; link:../../../pm-mcp-core/doc/implementation-watch/workflow-dsl.adoc[Workflow DSL]
 
 == Done When

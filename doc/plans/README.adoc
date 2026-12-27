@@ -65,8 +65,8 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 
 |link:default-units-and-drift-tests.adoc[`default-units-and-drift-tests`]
 |Default workflow units and the drift tests
-|`blocked`
-|`pm-mcp-core` / `project-units-and-invariants`; `pm-mcp-core` / `diagram-generator`; `engine-wiring`
+|`open`
+|`engine-wiring` (`pm-mcp-core` / `project-units-and-invariants` and `diagram-generator` are `done`)
 |Milestones 3 and 7–10
 
 |link:job-runtime-wiring.adoc[`job-runtime-wiring`]
@@ -168,7 +168,7 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |link:configuration-api.adoc[`configuration-api`]
 |The effective configuration on the API, its changes per key and level, and the check of a checkout's team configuration
 |`blocked`
-|`local-adapter-on-api-contract`; `pm-mcp-core`: the configuration model (the team-file readers and the effective configuration, no package yet)
+|`local-adapter-on-api-contract` (`pm-mcp-core` / `configuration-model` is `done`)
 |Milestone 6
 
 |link:harness-names.adoc[`harness-names`]
@@ -178,7 +178,7 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |none: follows the naming of the documents
 
 |`tool-schemas-single-source`
-|The six tool input schemas of the specification and the `inputSchema` of the tool files as one statement: the differences between them reconciled, the spec blocks of `pm_state`, `pm_do`, `pm_wait` and `pm_skill` replaced by includes of the tool files (`pm_build` and `pm_lsp` stay inline until their unbuilt properties exist)
+|The six tool input schemas of the specification and the `inputSchema` of the tool files as one statement: the differences between them reconciled, the spec blocks of `pm_state`, `pm_do`, `pm_wait`, `pm_build`, and `pm_skill` replaced by includes of the tool files (`pm_lsp` stays inline until its extended properties exist)
 |`done`
 |nothing
 |none: the way a specification states a schema (ADR 009 of `pm-mcp-core`)
@@ -192,7 +192,7 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |link:doc-review-follow-ups.adoc[`doc-review-follow-ups`]
 |The runtime's share of the document review: the proposal step of an epic's review, `catalogues[]` in the local API only, short landings by `landing_id` with the failed ones, a task's kit in its activity, the gaps, waivers, accepted baseline failures and follow-up plans of the completion report, the scope of a harness bundle
 |`blocked`
-|`local-adapter-on-api-contract`; `configuration-api`; `default-units-and-drift-tests`; `pm-mcp-core`: the submit of the kind `review-proposals` (no package yet)
+|`local-adapter-on-api-contract`; `configuration-api`; `default-units-and-drift-tests` (`pm-mcp-core` specifies `review-proposals`)
 |Milestones 6, 7, 10, 12 and 14
 
 |===

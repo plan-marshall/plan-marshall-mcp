@@ -17,7 +17,7 @@ Status, milestone and dependencies:: in the link:README.adoc#packages[index], th
 The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
 
 * Requirements: link:../../../plan-marshall-documentation/doc/requirements/01-architecture.adoc#PM-ARCH-1[PM-ARCH-1], link:../../../plan-marshall-documentation/doc/requirements/01-architecture.adoc#PM-ARCH-3[PM-ARCH-3], link:../../../plan-marshall-documentation/doc/requirements/08-security.adoc#PM-SEC-3[PM-SEC-3], link:../../../plan-marshall-documentation/doc/requirements/08-security.adoc#PM-SEC-4[PM-SEC-4], link:../../../plan-marshall-documentation/doc/requirements/10-distribution.adoc#PM-DIST-3[PM-DIST-3]
-* Specification: link:../../../plan-marshall-documentation/doc/specification/mcp-tools/04-errors-and-testing.adoc[MCP Tools § Errors & Protocol Testing]; link:../../../plan-marshall-documentation/doc/specification/module-structure.adoc#test-placement[Module Structure § Test Placement]
+* Specification: link:../../../plan-marshall-documentation/doc/specification/mcp-tools/04-errors-and-testing.adoc[MCP Tools § Errors & Protocol Testing]; link:../../../plan-marshall-documentation/doc/specification/module-structure/04-rules-contracts-and-binaries.adoc#test-placement[Module Structure § Test Placement]
 * Watch: link:../../../plan-marshall-documentation/doc/implementation-watch/runtime-model.adoc[Runtime Model]; link:../../../plan-marshall-documentation/doc/implementation-watch/cli-and-security.adoc[CLI & Security]
 
 == Done When
