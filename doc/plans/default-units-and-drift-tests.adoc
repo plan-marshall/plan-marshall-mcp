@@ -15,14 +15,14 @@ Each task names the milestone it serves; a package that depends on this one name
 * `DefaultUnitInvariantTest` over them (Milestone 3, extended with every unit), the validation of every unit against the assembled primitive catalogue (Milestone 3, extended with every unit), and `StateCatalogueDriftTest` against the State Catalogue of the `pm-mcp-core` checkout (`doc/specification/state-catalogue/`) at a pinned revision (Milestone 3, extended with the states of each phase as its milestone delivers it).
 * A build check, added before the first unit (Milestone 3): the JAR of `pm-mcp-server` is never deployed to the registry (the product delivers the binary `pm-mcpd` only), and the check fails when deployment is switched on for a module that carries `roles/`, `bundles/` or the skill corpus.
 
-The content rules for the default units are in link:../../../plan-marshall-documentation/doc/specification/module-structure.adoc#model-facing-content[Module Structure § Model-Facing Content].
+The content rules for the default units are in link:../../../plan-marshall-documentation/doc/specification/module-structure/01-repositories-and-modules.adoc#model-facing-content[Module Structure § Model-Facing Content].
 
 == Trace
 
 The starting set of the trace matrix of the project skill `traced-implementation` (link:../../../plan-marshall-documentation/doc/developer/project-setup.adoc#_planning_the_work[Planning the Work]); requirements, specification sections and watch documents are only referenced here.
 
 * Requirements: link:../../../plan-marshall-documentation/doc/requirements/14-implementation.adoc#PM-IMPL-5[PM-IMPL-5], link:../../../plan-marshall-documentation/doc/requirements/02-workflow.adoc#PM-WF-16[PM-WF-16], link:../../../plan-marshall-documentation/doc/requirements/12-testing.adoc#PM-TEST-3[PM-TEST-3]
-* Specification: link:../../../pm-mcp-core/doc/specification/workflow-dsl/07-loop-back-diagrams-verification.adoc#_build_time_drift_gate[Workflow DSL § Build-Time Drift Gate]; link:../../../pm-mcp-core/doc/specification/state-catalogue.adoc[State Catalogue]; link:../../../plan-marshall-documentation/doc/specification/module-structure.adoc#model-facing-content[Module Structure § Model-Facing Content]
+* Specification: link:../../../pm-mcp-core/doc/specification/workflow-dsl/07-loop-back-diagrams-verification.adoc#_build_time_drift_gate[Workflow DSL § Build-Time Drift Gate]; link:../../../pm-mcp-core/doc/specification/state-catalogue.adoc[State Catalogue]; link:../../../plan-marshall-documentation/doc/specification/module-structure/01-repositories-and-modules.adoc#model-facing-content[Module Structure § Model-Facing Content]
 * Watch: link:../../../pm-mcp-core/doc/implementation-watch/workflow-dsl.adoc[Workflow DSL]; link:../../../plan-marshall-documentation/doc/implementation-watch/module-structure.adoc[Module Structure]; link:../../../plan-marshall-documentation/doc/implementation-watch/cross-cutting.adoc[Cross-Cutting]
 
 == Done When
