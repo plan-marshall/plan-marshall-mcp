@@ -195,6 +195,12 @@ The status of a package is `open`, `blocked`, `done` or `dropped`; a `dropped` r
 |`local-adapter-on-api-contract`; `configuration-api`; `default-units-and-drift-tests` (`pm-mcp-core` specifies `review-proposals`)
 |Milestones 6, 7, 10, 12 and 14
 
+|link:live-view-routes.adoc[`live-view-routes`]
+|The runtime's share of the live view: the keep-alive of the event streams, the need `disk_short`, reports unread again, a plan's changes by commit
+|`blocked`
+|`local-adapter-on-api-contract`; `pm-mcp-core` / `worktree-build-and-wait-gaps`; `pm-mcp-clients` / `live-view-and-changes` (the contract in `pm-api`)
+|Milestones 4 and 11
+
 |===
 
 [#how]
