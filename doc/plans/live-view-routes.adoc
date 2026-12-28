@@ -1,0 +1,26 @@
+= The runtime's share of the live view: keep-alive, a short disk, reports unread again, changes by commit
+:nofooter:
+
+link:README.adoc[Work packages of `plan-marshall-mcp`] » `live-view-routes`
+
+[horizontal]
+Where:: pm-mcp-server package `mcp.server.api`
+Status, milestone and dependencies:: in the link:README.adoc#packages[index], the only place that states them
+
+== Tasks
+
+The specification section named is the single statement of what the task builds.
+
+. The keep-alive line on every event stream, over the socket and both web listeners: link:../../../plan-marshall-documentation/doc/specification/runtime-model/01-processes-and-transport.adoc#stream-keep-alive[Runtime Model § Transport Endpoint].
+. The need `disk_short` of the machine: link:../../../plan-marshall-documentation/doc/specification/runtime-model/02-local-api-resources.adoc#needs-operator[Runtime Model § What Needs the Operator, at a Glance].
+. `POST /api/v1/reports/unread` and the event `report.unread`: link:../../../plan-marshall-documentation/doc/specification/runtime-model/02-local-api-resources.adoc#reports[Runtime Model § Reports to the Operator].
+. `commits[]` and `?commit=` of a plan's changes: link:../../../plan-marshall-documentation/doc/specification/runtime-model/02-local-api-resources.adoc#plan-commits[Runtime Model § The Plan's Changes].
+
+== Trace
+
+* Requirements: link:../../../plan-marshall-documentation/doc/requirements/01-architecture.adoc#PM-ARCH-11[PM-ARCH-11]; link:../../../plan-marshall-documentation/doc/requirements/02-workflow.adoc#PM-WF-21[PM-WF-21]; link:../../../plan-marshall-documentation/doc/requirements/06-execution.adoc#PM-EXEC-4[PM-EXEC-4]
+* The engine's share: `pm-mcp-core` / link:../../../pm-mcp-core/doc/plans/worktree-build-and-wait-gaps.adoc[`worktree-build-and-wait-gaps`]
+
+== Done When
+
+An idle stream carries a comment line at the keep-alive interval on every listener (fixed clock); a short disk opens the need and closes it by itself; the reports named, and only those, are unread again for a second client; a commit outside the plan is refused `not_found`.
