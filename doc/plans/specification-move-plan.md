@@ -91,11 +91,11 @@ Sections of `plan-marshall-documentation` the move cuts, with the repository eac
    - Remove the moved documents and their rows in `Specification.adoc` and `ImplementationWatch.adoc`, and point to
      this repository's index.
    - Retarget every link to a moved anchor.
-   - Update `CLAUDE.md`, `doc/developer/project-setup.adoc`, and the project skills `traced-implementation`,
+   - Update `AGENTS.md`, `doc/developer/project-setup.adoc`, and the project skills `traced-implementation`,
      `doc-review` and `ingest-ideas` for the new home.
    - Extend `.claude/skills/doc-review/scripts/trace.py` so that links, anchors, watch backlinks, traceability and
      index counts resolve against the `plan-marshall-mcp` checkout beside it, as they do for `pm-mcp-core`.
-7. Update `CLAUDE.md` of this repository: the specifications of the daemon now live here. Retarget the links of this
+7. Update `AGENTS.md` of this repository: the specifications of the daemon now live here. Retarget the links of this
    repository's own documents (`doc/plans/`, `test/model/verification/`) that point at a moved section, for example
    `doc/plans/protocol-filter-and-sessionless-tests.adoc` to Harness Protocol Forms at the Runtime.
    In `pm-mcp-clients`, in a pull request beside this one, update the table of ADR 001 (the homes of the moved
