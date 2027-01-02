@@ -18,6 +18,7 @@ import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -34,6 +35,9 @@ import org.junit.jupiter.params.provider.EnumSource;
 class ReleaseLayoutIT {
 
     private static final Duration WAIT = Duration.ofSeconds(30);
+    /** The result line of {@code pm-operator runtime start}: the runtime runs, in which version and since when. */
+    private static final Pattern RUNNING = Pattern.compile("^\u2713 Runtime pm-mcpd \\S+ running since \\S",
+            Pattern.MULTILINE);
     /** The exit code of an operator act refused by the operator checks of pm-operator. */
     private static final int OPERATOR_CHECKS_REFUSED = 4;
     private static final Set<String> CORE_TOOLS = Set.of("pm_state", "pm_do", "pm_wait", "pm_plans", "pm_epics",
@@ -55,7 +59,7 @@ class ReleaseLayoutIT {
 
             var start = layout.operator("runtime", "start");
             assertEquals(0, start.exit(), start.stderr() + layout.daemonLog());
-            assertTrue(start.stdout().startsWith("runtime   running (pid "), start.stdout());
+            assertTrue(RUNNING.matcher(start.stdout()).find(), start.stdout());
             values.put("runtime_start_ms", start.millis());
 
             var status = layout.operator("status", "--json");
